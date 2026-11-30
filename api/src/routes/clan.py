@@ -41,13 +41,14 @@ def remove_from_clan():
     if from_clan.clan_id != clan: return {"status": "Users clan and removed users clan dont match"}, 400
 
     power_order = dict()
-    for i, v in enumerate("MEMBER", "ELDER", "COLEADER", "LEADER"): power_order[v] = i
+    for i, v in enumerate(["MEMBER", "ELDER", "COLEADER", "LEADER"]): power_order[v] = i
 
     if(power_order(user.role) > power_order(user_tbr.role)):
         user_tbr.clan = None
+        user_tbr.save()
         return {"status": "success", "message": "user removed"}, 200
     
-    return {"status": f"{user.role} can not remove {user_tbr.role}"}, 500
+    return {"status": f"{user.role} can not remove {user_tbr.role}"}, 403
 
 
 
