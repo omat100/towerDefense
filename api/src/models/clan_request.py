@@ -7,10 +7,10 @@ from .clan import Clan
 def _utcnow():
     return datetime.now(timezone.utc)
 
-class OrganisationJoinRequest(Document):
+class ClanJoinRequest(Document):
 
     user = ReferenceField(User, required=True)
-    organisation = ReferenceField(Clan, required=True)
+    clan = ReferenceField(Clan, required=True)
 
     status = StringField(
         choices=["PENDING", "APPROVED", "REJECTED"],
