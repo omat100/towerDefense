@@ -11,8 +11,17 @@ clan_bp = Blueprint("clan", __name__, url_prefix="/api/clan")
 @clan_bp.post("/add")
 @role_required("LEADER", "COLEADER")
 def add_user():
-    ## dont have the logic for this currently
-    return {"status": "right"}, 200
+    user_id = get_jwt_identity()
+    data = request.get_json()
+
+    user = User(user_id=user_id).first()
+    if not user: return {"status": "No such user"}, 404
+    if not user.clan: return {"status": "user has no clan"}, 403
+
+    clan = user.clan
+
+    
+
 
 
 # this is not a delete funcition
