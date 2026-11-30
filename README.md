@@ -19,11 +19,11 @@ I am currently using:
 We build it using CMAKE.
 
 ### Future Plans
-1. Add sprites
-2. Make this a working game. with an efficient defense and attack system.
-3. Currently we are searching for blocks linearly, which is bad performance wise, i need to make this spatial.
-4. Remove imgui and SFML and replace it with my own game engine. removing this may be tough cause i am not good at it (the ui stuff).
-5. Make the UI more game friendly, cause currently it looks corporate.
+1. This game will have to versions first will be completely offline and second will be online.
+2. online for multiplayer experience and offline (SFML one) for good control experience
+3. Add sprites
+4. Make this a working game. with an efficient defense and attack system.
+5. Currently we are searching for blocks linearly, which is bad performance wise, i need to make this spatial.
 
 ### CODE
 I think the code is very well written and quite understandable but still i will explain the major parts.
