@@ -3,7 +3,7 @@ from flask import Blueprint, request
 from ..models.user import User
 from ..models.clan import Clan
 
-from flask_jwt_extended import get_jwt_identity
+from flask_jwt_extended import jwt_required, get_jwt_identity
 from ..utils.permissions import role_required
 
 clan_bp = Blueprint("clan", __name__, url_prefix="/api/clan")
@@ -43,12 +43,35 @@ def remove_from_clan():
     power_order = dict()
     for i, v in enumerate(["MEMBER", "ELDER", "COLEADER", "LEADER"]): power_order[v] = i
 
-    if(power_order(user.role) > power_order(user_tbr.role)):
+    if power_order[user.role] > power_order[user_tbr.role]:
         user_tbr.clan = None
+        from_clan.clan_member_count -= 1
+        from_clan.save()
         user_tbr.save()
         return {"status": "success", "message": "user removed"}, 200
     
     return {"status": f"{user.role} can not remove {user_tbr.role}"}, 403
 
+#this is for creating a clan
+@clan_bp.post("/create")
+@jwt_required()
+def create_clan():
+    user = get_jwt_identity()
+    data = request.get_json()
+    clan_name = data.get("clan_name")
 
+    try:
+        clan = Clan(
+            clan_name = clan_name
+        )
+        clan.save()
+        user.clan = clan
+        user.role = "LEADER"
+
+        user.save()
+
+    except Exception as e:
+        return {"status": f"{str(e)}"}, 403
+
+        
 

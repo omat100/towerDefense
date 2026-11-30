@@ -10,7 +10,7 @@ class Clan(Document):
 
     clan_id = UUIDField(primary_key=True, default=uuid.uuid4)
     clan_name = StringField(max_length=50, required=True, unique=True)
-    clan_member_count = IntField(min_value=1, max_value=50)
+    clan_member_count = IntField(min_value=1, default= 1, max_value=50)
     created_at = DateTimeField(default=_utcnow)
 
     def to_dict(self):
