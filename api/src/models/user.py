@@ -1,6 +1,6 @@
 import uuid
 from .clan import Clan
-from mongoengine import Document, UUIDField, StringField, ReferenceField
+from mongoengine import Document, UUIDField, StringField, ReferenceField, IntField
 
 ROLES = ("LEADER", "CO_LEADER", "ELDER", "MEMBER", "PLAYER")
 
@@ -17,6 +17,7 @@ class User(Document):
     username = StringField(max_length=50, required=True, unique=True)
     email = StringField(max_length=255, required=True, unique=True)
     password_hash = StringField(required=True)
+    trophies = IntField(min_value=0, default=0)
     role = StringField(choices=ROLES, default="PLAYER")
     clan = ReferenceField(Clan, required=False, null=True)
 
@@ -26,6 +27,7 @@ class User(Document):
             "username": self.username,
             "email": self.email,
             "role": self.role,
+            "trophies": self.trophies,
             "clan_id": self.clan.clan_id,
             "clan": self.clan.clan_name
         }

@@ -21,3 +21,4 @@ class Clan(Document):
             "role": self.role,
             "clan": self.clan.name
         }
+    
