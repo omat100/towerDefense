@@ -2,4 +2,6 @@
 /third-party
 /hellscape/third-party
 /hellscape/build
-*/venv
+venv
+.env
+*.pyc
