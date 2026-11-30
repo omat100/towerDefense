@@ -17,12 +17,13 @@ namespace attack{
     inline constexpr float soldierRange = 55.f;
     inline constexpr float soldierAttackInterval = 0.6f;
 
+    // Cheap, fast melee unit: low health, steady damage.
     inline std::unordered_map<types::Levels, std::pair<std::uint32_t, std::uint32_t>> soldierMaps = {
-        {types::Levels::Level1, {10, 10}}, // health, damage
-        {types::Levels::Level2, {12, 14}},
-        {types::Levels::Level3, {14, 17}},
-        {types::Levels::Level4, {16, 21}},
-        {types::Levels::Level5, {19, 22}}
+        {types::Levels::Level1, {90, 12}},  // health, damage
+        {types::Levels::Level2, {110, 15}},
+        {types::Levels::Level3, {135, 19}},
+        {types::Levels::Level4, {165, 24}},
+        {types::Levels::Level5, {200, 30}}
     };
 
     class Soldier : public Block {

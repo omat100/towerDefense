@@ -17,12 +17,13 @@ namespace attack{
     inline constexpr float balloonRange = 65.f;
     inline constexpr float balloonAttackInterval = 0.7f;
 
+    // Fast, fragile unit with good damage. Intended to bypass walls later.
     inline std::unordered_map<types::Levels, std::pair<std::uint32_t, std::uint32_t>> balloonMaps = {
-        {types::Levels::Level1, {10, 10}}, // health, damage
-        {types::Levels::Level2, {12, 14}},
-        {types::Levels::Level3, {14, 17}},
-        {types::Levels::Level4, {16, 21}},
-        {types::Levels::Level5, {19, 22}}
+        {types::Levels::Level1, {160, 22}}, // health, damage
+        {types::Levels::Level2, {195, 28}},
+        {types::Levels::Level3, {240, 35}},
+        {types::Levels::Level4, {295, 44}},
+        {types::Levels::Level5, {360, 55}}
     };
 
     class Balloon : public Block {

@@ -10,7 +10,7 @@ namespace defense
     class TownHall : public Block {
         public:
         TownHall(float x, float y)
-            : Block(64, DefenseType::townHall, x, y, 0, 0.f, 0.f) {}
+            : Block(1200, DefenseType::townHall, x, y, 0, 0.f, 0.f) {}
 
         // TownHall does not attack.
         void attack(float) override {}

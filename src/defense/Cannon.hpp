@@ -17,14 +17,15 @@
 
 namespace defense{
     inline constexpr float cannonRange = 180.f;
-    inline constexpr float cannonAttackInterval = 0.8f;
+    inline constexpr float cannonAttackInterval = 1.1f;
 
+    // Long-range, slow-firing defense with high burst damage.
     inline std::unordered_map<types::Levels, std::pair<std::uint32_t, std::uint32_t>> cannonMaps = {
-        {types::Levels::Level1, {10, 10}}, // health, damage
-        {types::Levels::Level2, {12, 14}},
-        {types::Levels::Level3, {14, 17}},
-        {types::Levels::Level4, {16, 21}},
-        {types::Levels::Level5, {19, 22}}
+        {types::Levels::Level1, {260, 24}}, // health, damage
+        {types::Levels::Level2, {330, 31}},
+        {types::Levels::Level3, {420, 40}},
+        {types::Levels::Level4, {530, 51}},
+        {types::Levels::Level5, {670, 64}}
     };
 
     class Cannon : public Block {

@@ -17,12 +17,13 @@ namespace attack{
     inline constexpr float tankRange = 60.f;
     inline constexpr float tankAttackInterval = 0.9f;
 
+    // Slow, durable unit with high damage. Meant to break walls and tanks.
     inline std::unordered_map<types::Levels, std::pair<std::uint32_t, std::uint32_t>> tankMaps = {
-        {types::Levels::Level1, {10, 10}}, // health, damage
-        {types::Levels::Level2, {12, 14}},
-        {types::Levels::Level3, {14, 17}},
-        {types::Levels::Level4, {16, 21}},
-        {types::Levels::Level5, {19, 22}}
+        {types::Levels::Level1, {420, 42}}, // health, damage
+        {types::Levels::Level2, {520, 52}},
+        {types::Levels::Level3, {640, 65}},
+        {types::Levels::Level4, {790, 81}},
+        {types::Levels::Level5, {970, 101}}
     };
 
     class Tank : public Block {

@@ -14,13 +14,14 @@
 #include "../types/Levels.hpp"
 
 namespace defense{
+    // Walls are pure health: they buy time for the defenses behind them.
     inline std::unordered_map<types::Levels, std::uint16_t> strength_health_map
      = {
-        {types::Levels::Level1, 15},
-        {types::Levels::Level2, 20},
-        {types::Levels::Level3, 25},
-        {types::Levels::Level4, 30},
-        {types::Levels::Level5, 35},
+        {types::Levels::Level1, 400},
+        {types::Levels::Level2, 550},
+        {types::Levels::Level3, 750},
+        {types::Levels::Level4, 1000},
+        {types::Levels::Level5, 1300},
      };
 
     class Wall : public Block {
