@@ -1,6 +1,26 @@
 from flask import Flask
 
+from .src.routes.test import test_bp
+from .src.auth.auth import auth_bp
+from .src.routes.user import user_bp
+from .src.routes.clan import clan_bp
+
+from datetime import timedelta
+import os
+
+from flask_jwt_extended import JWTManager
+
 app = Flask(__name__)
+app.config["JWT_SECRET_KEY"] = os.environ["JWT_SECRET_KEY"]
+app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=1)
+jwt = JWTManager(app)
+
+
+#blueprints
+app.register_blueprint(test_bp)
+app.register_blueprint(auth_bp)
+app.register_blueprint(user_bp)
+app.register_blueprint(clan_bp)
 
 
 if __name__ == "__main__":
