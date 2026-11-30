@@ -1,0 +1,39 @@
+from flask import Blueprint, request
+
+from flask_jwt_extended import jwt_required, get_jwt_identity
+
+from ..models.clan_request import ClanJoinRequest
+from ..models.user import User
+from ..models.clan import Clan
+
+# this blueprint is basically post acc creation user actions
+# such as sending requests to join clans
+user_bp = Blueprint("user", __name__, url_prefix="/api/user")
+
+@user_bp.post("/ask-join")
+@jwt_required()
+def ask_to_join_clan():
+    user_id = get_jwt_identity()
+    data = request.get_json()
+
+    user = User.objects(user_id=user_id).first()
+    if not user: return {"status": "no such user exists"}, 404
+
+    to_join = data.get("clan_name")
+
+    clan = Clan.objects(clan_name=to_join).first()
+    if not clan: return {"status": "No such clan found"}, 404
+
+    if(user.clan == clan): return {"status": "you are already in this clan"}, 403
+    if clan.clan_member_count == 50: return {"status": "This clan consist of 50 members"}, 403
+
+
+    try:
+        clan_to_join = ClanJoinRequest(
+            user=user,
+            clan=clan
+        )
+        clan_to_join.save()
+        return {"status": "success", "message":"request sent successfully"}, 201
+    except Exception as e:
+        return {"status": f"{str(e)}"}, 400

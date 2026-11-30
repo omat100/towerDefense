@@ -60,6 +60,7 @@ def create_clan():
     data = request.get_json()
     clan_name = data.get("clan_name")
 
+    if len(clan_name) > 50: return {"status": "clan name cant be bigger than 50 chars"}, 403
     try:
         clan = Clan(
             clan_name = clan_name
