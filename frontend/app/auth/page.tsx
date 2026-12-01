@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Image from "next/image";
 
 import { login } from "@/lib/services/auth";
 
@@ -24,17 +25,53 @@ export default function Auth() {
         }
     }
 
-    return (
-        <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-            <h1><b>Tower Defense</b></h1>
-            <form onSubmit={handleLogin}>
-                <h3>Username:</h3>
-                <input name="username" type="text" />
-                <h3>Password:</h3>
-                <input name="password" type="password" />
-                <button type="submit">Login</button>
-                {error && <p>{error}</p>}
+return (
+    <div className="auth-container">
+        <div className="auth-image">
+            <Image
+                src="/static/Register.jpg"
+                alt="WarFront"
+                fill
+                sizes="50vw"
+                quality={100}
+                className="auth-background"
+            />
+        </div>
+
+        <div className="auth-right">
+            <form onSubmit={handleLogin} className="login-form">
+
+                <div className="login-heading">
+                    <h3>Tower Defense</h3>
+                    <p>Welcome back, Commander.</p>
+                </div>
+
+                <div className="form-group">
+                    <label>Username</label>
+                    <input
+                        name="username"
+                        type="text"
+                        placeholder="Enter your username"
+                    />
+                </div>
+
+                <div className="form-group">
+                    <label>Password</label>
+                    <input
+                        name="password"
+                        type="password"
+                        placeholder="Enter your password"
+                    />
+                </div>
+
+                <button type="submit" className="login-button">
+                    Login
+                </button>
+
+                {error && <p className="login-error">{error}</p>}
+
             </form>
         </div>
-    );
+    </div>
+);
 }
