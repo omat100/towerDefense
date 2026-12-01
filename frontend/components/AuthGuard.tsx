@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
 export default function AuthGuard({
@@ -10,20 +10,27 @@ export default function AuthGuard({
 }) {
     const router = useRouter();
     const pathname = usePathname();
+    const [authorized, setAuthorized] = useState(false);
 
     useEffect(() => {
-        const token = localStorage.getItem("access_token");
+        const token = localStorage.getItem("token");
 
-        const publicPaths = ["/auth"];
-
-        if (!token && !publicPaths.includes(pathname)) {
+        if (!token && pathname !== "/auth") {
+            setAuthorized(false);
             router.replace("/auth");
+            return;
         }
 
         if (token && pathname === "/auth") {
-            router.replace("/");
+            setAuthorized(false);
+            router.replace("/profile");
+            return;
         }
+
+        setAuthorized(true);
     }, [pathname, router]);
+
+    if (!authorized) return null;
 
     return <>{children}</>;
 }

@@ -1,12 +1,13 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-
+import { useRouter } from "next/navigation";
 import { login, register } from "@/lib/services/auth";
 
 export default function Auth() {
     const [error, setError] = useState("");
     const [showRegister, setShowRegister] = useState(false);
+    const router = useRouter()
 
     async function handleLogin(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -21,6 +22,8 @@ export default function Auth() {
         try {
             await login(data);
             setError("");
+            console.log(localStorage.getItem("token"));
+            router.replace("/profile")
         } catch (err) {
             setError(err instanceof Error ? err.message : "Login failed");
         }
@@ -57,6 +60,7 @@ export default function Auth() {
                             fill
                             sizes="50vw"
                             quality={100}
+                            priority
                             className="auth-background"
                         />
                     </div>
