@@ -28,8 +28,8 @@ class User(Document):
             "email": self.email,
             "role": self.role,
             "trophies": self.trophies,
-            "clan_id": self.clan.clan_id,
-            "clan": self.clan.clan_name
+            "clan_id": self.clan.clan_id if self.clan else None,
+            "clan": self.clan.clan_name if self.clan else None
         }
     
     

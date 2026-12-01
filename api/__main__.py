@@ -4,6 +4,7 @@ from .src.routes.test import test_bp
 from .src.auth.auth import auth_bp
 from .src.routes.user import user_bp
 from .src.routes.clan import clan_bp
+from .src.db.db import db
 
 from datetime import timedelta
 import os
@@ -11,9 +12,9 @@ import os
 from flask_jwt_extended import JWTManager
 from flask_cors import CORS
 
-from dotenv import load_dotenv # remove these two lines as soon as a service is written
+# from dotenv import load_dotenv # remove these two lines as soon as a service is written
 
-load_dotenv()# this one as well
+# load_dotenv()# this one as well
 
 
 app = Flask(__name__)
