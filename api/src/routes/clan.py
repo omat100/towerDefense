@@ -154,3 +154,21 @@ def change_user_role():
 
     return {"status": "success", "message": f"{requested_username} is not {new_role}"}, 201
 
+@clan_bp.get("/get-member")
+@jwt_required()
+def get_members():
+    clan_name = request.args.get("clan_name")
+    clan = Clan.objects(clan_name=clan_name).order_by("-trophies")
+    if not clan: return {"status": "No such clan"},404
+
+    users = User.objects(clan=clan)
+
+    return{
+        "clan_name": clan_name,
+        "members": [{
+                "name": user.name,
+                "role": user.role,
+                "trophies": user.trophies
+            } for user in users
+        ]
+    }
