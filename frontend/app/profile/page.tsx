@@ -1,8 +1,10 @@
+import LogoutButton from "@/components/LogoutButton";
 
 
 export default function Profile() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+    <div>
+        <LogoutButton />
       BYE WORLD
     </div>
   );
