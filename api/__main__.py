@@ -11,6 +11,10 @@ import os
 from flask_jwt_extended import JWTManager
 from flask_cors import CORS
 
+from dotenv import load_dotenv # remove these two lines as soon as a service is written
+
+load_dotenv()# this one as well
+
 
 app = Flask(__name__)
 CORS(app, origins=["http://localhost:3000"])
