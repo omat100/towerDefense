@@ -37,3 +37,20 @@ def ask_to_join_clan():
         return {"status": "success", "message":"request sent successfully"}, 201
     except Exception as e:
         return {"status": f"{str(e)}"}, 400
+
+@user_bp.get("/user")
+@jwt_required()
+def get_profile():
+    username= request.args.get("username")
+
+    user = User.objects(username=username).first()
+
+    if not user: return {"status": "no such user found"}, 404
+    return {
+        "user_id": user.user_id,
+        "username": user.username,
+        "clan": user.clan.clan_name if user.clan else None,
+        "role": user.role if user.role else None,
+        "trophies": user.trophies
+    }, 200
+
