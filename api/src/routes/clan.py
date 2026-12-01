@@ -128,4 +128,29 @@ def create_clan():
 @clan_bp.patch("/change-role")
 @role_required("LEADER", "COLEADER")
 def change_user_role():
-    pass
+    user_id = get_jwt_identity()
+    user = User.objects(user_id=user_id).first()
+
+    if not user: return {"status": "No such user"}, 404
+    
+    data = request.get_json()
+    requested_username = data.get("username")
+    new_role = data.get("role")
+
+    requested_user = User.objects(username=requested_username).first()
+
+    if not requested_username: return {"status": "No requested username"}, 400
+    if not new_role: return {"status": "No role"}, 400
+    if new_role not in ["MEMBER", "ELDER", "COLEADER"]: return {"status": "No known role"}, 400
+
+    power = dict()
+    for i, v in enumerate(["MEMBER", "ELDER", "COLEADER", "LEADER"]): power[v] = i
+
+    if power[requested_user.role] >= power[user.role]: return {"status": f"{user.role} cant change {requested_user.role}'s role"}, 403
+    if power[new_role] >= power[user.role]: return {"status": f"{user.role} can't assign {new_role} to a member"}, 403
+
+    requested_user.role = new_role
+    requested_user.save()
+
+    return {"status": "success", "message": f"{requested_username} is not {new_role}"}, 201
+
