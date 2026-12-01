@@ -1,13 +1,53 @@
+"use client";
 import LogoutButton from "@/components/LogoutButton";
 import Navbar from "@/components/Navbar";
+import { getUser } from "@/lib/services/profile";
+import { useState } from "react";
 
+interface userProfile {
+    user_id?: string;
+    username?: string;
+    clan?: string | null;
+    role?: string | null;
+    trophies?: number;
+}
 
 export default function Profile() {
+    const [user, setUser] = useState<userProfile | null>(null);
+    const [error, setError] = useState("");
+    async function loadUser(e: React.SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+        const token = localStorage.getItem("token");
+
+        const formData = new FormData(e.currentTarget);
+        if (!token) return;
+        const username = formData.get("search-bar") as string;
+        try{
+            const data = await getUser(token, username);
+            setUser(data);
+            setError("");
+        }
+        catch(err) {
+            setError(err instanceof Error ? err.message : "Failed to fetch data");
+        }
+    }
   return (
     <div>
         {/* <Navbar /> */}
         {/* <LogoutButton /> */}
-      BYE WORLD
+      <form onSubmit={loadUser} className="">
+        <input name="search-bar" type=""/>
+        <button type="submit" />
+      </form>
+    {user && (
+        <div>
+            <h3>Username: {user.username}</h3>
+            <p>User ID: {user.user_id}</p>
+            <p>Clan: {user.clan ?? "No clan"}</p>
+            <p>Role: {user.role ?? "No role"}</p>
+            <p>Trophies: {user.trophies}</p>
+        </div>
+    )}
     </div>
   );
 }

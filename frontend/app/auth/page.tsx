@@ -22,7 +22,7 @@ export default function Auth() {
         try {
             await login(data);
             setError("");
-            console.log(localStorage.getItem("token"));
+            // console.log(localStorage.getItem("token"));
             router.replace("/profile")
         } catch (err) {
             setError(err instanceof Error ? err.message : "Login failed");
