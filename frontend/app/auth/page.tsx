@@ -33,6 +33,7 @@ export default function Auth() {
                 <h3>Password:</h3>
                 <input name="password" type="password" />
                 <button type="submit">Login</button>
+                {error && <p>{error}</p>}
             </form>
         </div>
     );
