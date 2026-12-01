@@ -17,7 +17,7 @@ export default function Auth() {
             username: formData.get("username"),
             password: formData.get("password")
         };
-
+        
         try {
             await login(data);
             setError("");
@@ -25,13 +25,14 @@ export default function Auth() {
             setError(err instanceof Error ? err.message : "Login failed");
         }
     }
-
+    
     async function handleRegister(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
-
+        
         const data = {
             username: formData.get("username"),
+            email: formData.get("email"),
             password: formData.get("password")
         };
 
