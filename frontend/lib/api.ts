@@ -32,7 +32,7 @@ export async function apiRequest<T = unknown>(
 
     if (!response.ok) {
         throw new Error(
-            data?.message || data?.status || `Request failed: ${response.status}`
+            data?.account || data?.message || data?.status || `Request failed: ${response.status}`
         );
     }
 
