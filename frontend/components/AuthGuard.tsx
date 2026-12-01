@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import Navbar from "./Navbar";
 
 export default function AuthGuard({
     children
@@ -32,5 +33,8 @@ export default function AuthGuard({
 
     if (!authorized) return null;
 
-    return <>{children}</>;
+    return <>
+    <Navbar />
+    {children}
+    </>;
 }

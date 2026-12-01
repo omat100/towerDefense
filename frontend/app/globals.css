@@ -209,3 +209,81 @@ body {
         min-height: 65vh;
     }
 }
+
+/* Navbar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    height: 64px;
+    background: #105233;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #27272a;
+}
+
+/* Logo / title */
+.navbar h3 {
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Links */
+.navbar ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+}
+
+.navbar a {
+    display: block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    color: #d4d4d8;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.navbar a:hover {
+    background: #1c7c4f;
+    color: white;
+}
+
+/* Logout button inside the link */
+.navbar a button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 14px;
+    }
+
+    .navbar h3 {
+        font-size: 16px;
+    }
+
+    .navbar ul {
+        gap: 2px;
+    }
+
+    .navbar a {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
