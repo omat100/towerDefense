@@ -25,7 +25,7 @@ def ask_to_join_clan():
     if not clan: return {"status": "No such clan found"}, 404
 
     if(user.clan == clan): return {"status": "you are already in this clan"}, 403
-    if clan.clan_member_count == 50: return {"status": "This clan consist of 50 members"}, 403
+    if clan.clan_member_count >= 50: return {"status": "This clan consist of 50 members"}, 403
 
 
     try:

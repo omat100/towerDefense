@@ -1,12 +1,17 @@
 from flask import Blueprint, request
+from datetime import datetime, timezone
 
 from ..models.user import User
 from ..models.clan import Clan
+from ..models.clan_request import ClanJoinRequest
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from ..utils.permissions import role_required
 
 clan_bp = Blueprint("clan", __name__, url_prefix="/api/clan")
+
+def _utcnow():
+    return datetime.now(timezone.utc)
 
 @clan_bp.post("/add")
 @role_required("LEADER", "COLEADER")
@@ -14,11 +19,47 @@ def add_user():
     user_id = get_jwt_identity()
     data = request.get_json()
 
-    user = User(user_id=user_id).first()
+    user = User.objects(user_id=user_id).first()
     if not user: return {"status": "No such user"}, 404
     if not user.clan: return {"status": "user has no clan"}, 403
 
     clan = user.clan
+    requested_username = data.get("username")
+    if not requested_username: return {"status": "No requested username"}, 400
+    requested_user = User.objects(username=requested_username).first()
+
+    if not requested_user: return {"status": "No such requested user"}, 404
+
+    join_request = ClanJoinRequest.objects(
+        user=requested_user,
+        clan=clan,
+        status="PENDING"
+    ).first()
+
+    if not join_request: return {"status":"No such join request"}, 404
+
+    status = data.get("status")
+
+    if not status: return {"status": "No status"}, 403
+    if not status not in ["APPROVED", "REJECTED"]: return {"status": f"{status} is not a correct kind of status"}, 403
+
+    join_request.reviewed_at = _utcnow()
+    join_request.reviewed_by = user
+
+    if status == "REJECTED":
+        join_request.status = "REJECTED"
+        join_request.save()
+        return {"status": "success", "message": "user successfully rejected"}, 201
+
+    if clan.clan_member_count >= 50: return {"status": "The clan already has 50 members"}, 403
+    join_request.status = "APPROVED"
+    join_request.save()
+    requested_user.clan = clan
+    requested_user.role = "MEMBER"
+    requested_user.save()
+    clan.clan_member_count +=1
+    clan.save()
+    return {"status": "success", "message": f"{requested_username} is added"}, 201
 
     
 
@@ -84,4 +125,7 @@ def create_clan():
         return {"status": f"{str(e)}"}, 403
 
         
-
+@clan_bp.patch("/change-role")
+@role_required("LEADER", "COLEADER")
+def change_user_role():
+    pass

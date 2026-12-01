@@ -1,5 +1,7 @@
-from mongoengine import Document, ReferenceField, StringField, DateTimeField
+from mongoengine import Document, ReferenceField, StringField, DateTimeField, UUIDField
 from datetime import datetime, timezone
+
+import uuid
 
 from .user import User
 from .clan import Clan
@@ -8,6 +10,8 @@ def _utcnow():
     return datetime.now(timezone.utc)
 
 class ClanJoinRequest(Document):
+
+    request_id = UUIDField(primary_key=True, uuid=uuid.uuid4)
 
     user = ReferenceField(User, required=True)
     clan = ReferenceField(Clan, required=True)
