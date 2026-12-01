@@ -1,8 +1,11 @@
 "use client";
+import { useState } from "react";
 
 import { login } from "@/lib/services/auth";
 
 export default function Auth() {
+    const [error, setError] = useState("");
+
     async function handleLogin(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
 
@@ -13,7 +16,12 @@ export default function Auth() {
             password: formData.get("password")
         };
 
-        await login(data);
+        try {
+            await login(data);
+            setError("");
+        } catch (err) {
+            setError(err instanceof Error ? err.message : "Login failed");
+        }
     }
 
     return (
