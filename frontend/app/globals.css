@@ -287,3 +287,54 @@ body {
         font-size: 13px;
     }
 }
+/* Centered wrapper */
+.search-bar-player {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin: 40px auto 0;
+}
+
+/* Input fills the wrapper, with room on the right for the button */
+.search-bar-player input {
+    width: 100%;
+    padding: 12px 100px 12px 16px;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.search-bar-player input:focus {
+    border-color: #105233;
+    box-shadow: 0 0 0 3px rgba(16, 82, 51, 0.2);
+}
+
+/* Button sits on top of the input's right edge */
+.search-bar-player button {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #105233;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.search-bar-player button:hover {
+    background: #1c7c4f;
+}
+
+/* "no such user found" text, centered under the bar */
+.search-result {
+    margin-top: 24px;
+    text-align: center;
+    font-weight: 700;
+} 
