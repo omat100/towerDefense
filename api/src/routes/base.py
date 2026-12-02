@@ -105,6 +105,9 @@ def change_position():
     if not building: return {"status": "No building found"}, 404
 
     try:
+        for building in base.buildings:
+            if building.position.x == x and building.position.y == y:
+                return {"error": "Position already occupied"}, 409
         building.position.x = x
         building.position.y = y
         base.save()

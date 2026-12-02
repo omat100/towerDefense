@@ -14,7 +14,7 @@ export interface Building {
 }
 
 export async function getSelfBase(token: string): Promise<Base> {
-    const response = await fetch("/api/base/", {
+    const response = await fetch("/api/base", {
         headers: {
             Authorization: `Bearer ${token}`
         }
