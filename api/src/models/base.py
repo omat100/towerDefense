@@ -1,5 +1,5 @@
-from mongoengine import Document, EmbeddedDocument, StringField, EmbeddedDocumentField, IntField, EmbeddedDocumentListField
-
+from mongoengine import Document, EmbeddedDocument, StringField, EmbeddedDocumentField, IntField, EmbeddedDocumentListField, UUIDField
+import uuid
 
 BUILDINGS = (
     "Wall","Cannon", "Tower"
@@ -11,6 +11,7 @@ class Position(EmbeddedDocument):
 
 class Building(EmbeddedDocument):
     b_type = StringField(choices=BUILDINGS, required=True)
+    b_id = UUIDField(primary_key=True, default=uuid.uuid4)
     level = IntField(required=True, default=1)
     position = EmbeddedDocumentField(Position);
 
