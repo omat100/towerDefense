@@ -4,6 +4,7 @@ from .src.routes.test import test_bp
 from .src.auth.auth import auth_bp
 from .src.routes.user import user_bp
 from .src.routes.clan import clan_bp
+from .src.routes.base import base_bp
 from .src.db.db import db
 
 from datetime import timedelta
@@ -35,6 +36,7 @@ app.register_blueprint(test_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(user_bp)
 app.register_blueprint(clan_bp)
+app.register_blueprint(base_bp)
 
 
 if __name__ == "__main__":
