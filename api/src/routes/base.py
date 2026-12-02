@@ -84,4 +84,35 @@ def upgrade_block():
         return {"status": "success"}, 200
     except Exception as e:
         return {"status": f"{str(e)}"}, 500
+
+@base_bp.patch("/position")
+@jwt_required()
+def change_position():
+    user = User.objects(user_id=get_jwt_identity())
+    if not user: return {"status": "No such user found"}, 404
+    if not user.base: return {"status": "No such base found"}, 404
+
+
+    base = user.base
+    if not base: return {"status": "No base"}, 404
+    data = request.get_json()
+    b_id = data.get("building_id")
+    x = data.get("x")
+    y = data.get("y")
+    if not b_id: return {"status": "No building id"}, 400
+
+    building = base.buildings.filter(b_id=b_id).first()
+    if not building: return {"status": "No building found"}, 404
+
+    try:
+        building.position.x = x
+        building.position.y = y
+        base.save()
+        return {
+            "success": "success",
+            "message": f"block moved to ({x},{y})"
+        }, 200
+    except Exception as e:
+        return {"status": f"{str(e)}"}, 403
+
     
