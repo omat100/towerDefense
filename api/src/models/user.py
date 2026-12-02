@@ -1,6 +1,7 @@
 import uuid
 from .clan import Clan
-from mongoengine import Document, UUIDField, StringField, ReferenceField, IntField
+from .base import Base
+from mongoengine import Document, UUIDField, StringField, ReferenceField, IntField, CASCADE
 
 ROLES = ("LEADER", "CO_LEADER", "ELDER", "MEMBER", "PLAYER")
 
@@ -20,6 +21,7 @@ class User(Document):
     trophies = IntField(min_value=0, default=0)
     role = StringField(choices=ROLES, default="PLAYER")
     clan = ReferenceField(Clan, required=False, null=True)
+    base = ReferenceField(Base, reverse_delete_rule=CASCADE)
 
     def to_dict(self):
         return {

@@ -1,6 +1,5 @@
 from mongoengine import Document, EmbeddedDocument, StringField, EmbeddedDocumentField, IntField, EmbeddedDocumentListField
 
-from .user import User
 
 BUILDINGS = (
     "Wall","Cannon", "Tower"
