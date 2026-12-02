@@ -144,7 +144,7 @@ def add_block():
             b_type=block,
             position = Position(x=positionx, y=positiony)
         )
-        user.base.building.append(building)
+        user.base.buildings.append(building)
         user.base.save()
         return {"status": "success"}
     except Exception as e:
