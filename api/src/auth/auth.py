@@ -1,5 +1,6 @@
 from flask import Blueprint, request
 from ..models.user import User
+from ..models.base import Base
 from flask_bcrypt import Bcrypt
 from flask_jwt_extended import create_access_token
 from ..utils.permissions import role_required
@@ -35,6 +36,7 @@ def register():
     if User.objects(email=email).first():
         return {"account": "This email already exists"}, 409
 
+
     user = User(
         username=username,
         email=email,
@@ -42,6 +44,13 @@ def register():
         role="PLAYER"
     )
 
+    user.save()
+    base = Base(
+        buildings=[],
+        user_id = user.user_id
+    )
+    base.save()
+    user.base = base
     user.save()
 
     return {

@@ -16,7 +16,6 @@ class Building(EmbeddedDocument):
 
 class Base(Document):
     user_id = StringField(required=True)
-    name = StringField(default="Main Village")
     town_hall_level = IntField(default=1, min_value=1, max_value=5)
     buildings = EmbeddedDocumentListField(Building)
 
