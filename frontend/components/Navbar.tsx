@@ -12,6 +12,9 @@ export default function Navbar() {
         <nav className="navbar">
             <h3><b>Tower Defense</b></h3>
             <ul>
+                <li><a onClick={() => router.replace("/base")}>
+                    Base
+                </a></li>
                 <li><a onClick={() => router.replace("/profile")}>
                     Profile
                 </a></li>
