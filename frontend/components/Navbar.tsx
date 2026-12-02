@@ -2,8 +2,12 @@
 import { useRouter } from "next/navigation";
 import LogoutButton from "./LogoutButton";
 
+import { usePathname } from "next/navigation";
+
 export default function Navbar() {
     const router = useRouter();
+    const pathname = usePathname();
+    if(pathname == "/auth") return null;
     return (
         <nav className="navbar">
             <h3><b>Tower Defense</b></h3>
