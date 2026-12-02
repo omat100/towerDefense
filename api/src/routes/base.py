@@ -1,5 +1,5 @@
 from flask import Blueprint, request
-from ..models.base import Base
+from ..models.base import Base, Building, Position
 from ..models.user import User
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
@@ -127,4 +127,24 @@ def add_block():
 
     if not user.base: return {"status": "User has no base"}, 404
 
-    
+    data = request.get_json()
+
+    block = data.get("block")
+    positionx = data.get("x")
+    positiony = data.get("y")
+
+    if not block: return {"status": "No block"}, 400
+    if not positionx: return {"status": "No positionx"}, 400
+    if not positiony: return {"status": "No positiony"}, 400
+    try:
+        for building in user.base.buildings:
+            if building.position.x == positionx and building.position.y == positiony:
+                return {"error": "Position already occupied"}, 409
+        building = building(
+            b_type=block,
+            postion = Position(x=positionx, y=positiony)
+        )
+        user.base.building.append(building)
+        return {"status": "success"}
+    except Exception as e:
+        return {"status": f"{str(e)}"}, 400
