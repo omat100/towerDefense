@@ -79,7 +79,7 @@ def upgrade_block():
     if not building: return {"status": "No building found"}, 404
 
     try:
-        building +=1
+        building.level +=1
         base.save()
         return {"status": "success"}, 200
     except Exception as e:
@@ -88,7 +88,7 @@ def upgrade_block():
 @base_bp.patch("/position")
 @jwt_required()
 def change_position():
-    user = User.objects(user_id=get_jwt_identity())
+    user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No such user found"}, 404
     if not user.base: return {"status": "No such base found"}, 404
 
@@ -122,7 +122,7 @@ def change_position():
 @base_bp.post("/add")
 @jwt_required()
 def add_block():
-    user = User.objects(user_id=get_jwt_identity())
+    user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "no such user"}, 404
 
     if not user.base: return {"status": "User has no base"}, 404
@@ -140,11 +140,12 @@ def add_block():
         for building in user.base.buildings:
             if building.position.x == positionx and building.position.y == positiony:
                 return {"error": "Position already occupied"}, 409
-        building = building(
+        building = Building(
             b_type=block,
-            postion = Position(x=positionx, y=positiony)
+            position = Position(x=positionx, y=positiony)
         )
         user.base.building.append(building)
+        user.base.save()
         return {"status": "success"}
     except Exception as e:
         return {"status": f"{str(e)}"}, 400
