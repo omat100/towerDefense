@@ -134,8 +134,8 @@ def add_block():
     positiony = data.get("y")
 
     if not block: return {"status": "No block"}, 400
-    if not positionx: return {"status": "No positionx"}, 400
-    if not positiony: return {"status": "No positiony"}, 400
+    if positionx is None: return {"status": "No positionx"}, 400
+    if positiony is None: return {"status": "No positiony"}, 400
     try:
         for building in user.base.buildings:
             if building.position.x == positionx and building.position.y == positiony:
