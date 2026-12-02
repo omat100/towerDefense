@@ -118,4 +118,13 @@ def change_position():
     except Exception as e:
         return {"status": f"{str(e)}"}, 403
 
+# add a block
+@base_bp.post("/add")
+@jwt_required()
+def add_block():
+    user = User.objects(user_id=get_jwt_identity())
+    if not user: return {"status": "no such user"}, 404
+
+    if not user.base: return {"status": "User has no base"}, 404
+
     
