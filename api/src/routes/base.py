@@ -6,7 +6,7 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 base_bp = Blueprint("base", __name__, url_prefix="/api/base")
 
 
-### returns the entire base
+### returns the entire base of self
 @base_bp.get("/")
 @jwt_required()
 def get_all_base_data():
@@ -19,6 +19,7 @@ def get_all_base_data():
     base = user.base
 
     return {
+        "status": "success",
         "buildings":[
             {
                 "building_id": building.b_id,
@@ -32,7 +33,7 @@ def get_all_base_data():
         ]
     }, 200
 
-### info of a particular block
+### info of a particular block of self
 @base_bp.post("/info")
 @jwt_required()
 def get_info():
@@ -40,3 +41,47 @@ def get_info():
     user = User.objects(user_id=user_id).first()
     if not user: return {"status": "No user found"}, 404
     if not user.base: return {"status": "No base found"}, 404
+
+    data = request.get_json()
+    b_id = data.get("building_id")
+    if not b_id: return {"status": "No building id"}, 400
+    building = user.base.buildings.filter(b_id=b_id).first()
+    if not building: return {"status": "No building found"}, 404
+
+    return {
+        "status": "success",
+        "item": {
+            "building_id": building.b_id,
+            "building_type": building.b_type,
+            "building_level": building.level,
+            "position": {
+                "x": building.position.x,
+                "y": building.position.y
+            }
+        }
+    }
+
+### upgrade a particular block for self
+@base_bp.patch("/upgrade")
+@jwt_required()
+def upgrade_block():
+    user = User.objects(user_id=get_jwt_identity()).first()
+    if not user: return {"status": "No User found"}, 404
+
+    data = request.get_json()
+    b_id = data.get("building_id")
+    if not b_id: return {"status": "No building id"}, 400
+
+    base = user.base
+    if not base: return {"status": "No base"}, 404
+
+    building = base.buildings.filter(b_id=b_id).first()
+    if not building: return {"status": "No building found"}, 404
+
+    try:
+        building +=1
+        base.save()
+        return {"status": "success"}, 200
+    except Exception as e:
+        return {"status": f"{str(e)}"}, 500
+    

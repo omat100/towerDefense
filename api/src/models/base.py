@@ -12,7 +12,7 @@ class Position(EmbeddedDocument):
 class Building(EmbeddedDocument):
     b_type = StringField(choices=BUILDINGS, required=True)
     b_id = UUIDField(primary_key=True, default=uuid.uuid4)
-    level = IntField(required=True, default=1)
+    level = IntField(required=True, default=1, min_value=1, max_value=5) # cause C++ max value = 5
     position = EmbeddedDocumentField(Position);
 
 class Base(Document):
