@@ -21,7 +21,7 @@ def _get_enemy(trophies, user_id, _range=250, attempts=0):
     return opponents
 
 def _calculate(number: int, ways=5):
-    return number/ways;
+    return int(number/ways);
 
 
 @attack_bp.get("/base")
@@ -40,6 +40,8 @@ def get_base():
 
     return{
         "status": "success",
+        "opponent": opponent.username,
+        "opponent_id": opponent.user_id,
         "gold": _calculate(opponent.gold),
         "elixir": _calculate(opponent.elixir),
         "buildings":[
@@ -59,11 +61,11 @@ def get_base():
 @attack_bp.patch("/end")
 @jwt_required()
 def end_of_battle():
-    user = user.objects(user_id=get_jwt_identity()).first()
+    user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status":"No user found"}, 404
 
     data = request.get_json()
-    stars = data.get("starts")
+    stars = data.get("stars")
     gold_obtained = data.get("gold")
     elixir_obtained = data.get("elixir")
     opponent = data.get("opponent")
