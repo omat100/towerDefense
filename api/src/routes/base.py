@@ -5,6 +5,9 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 
 base_bp = Blueprint("base", __name__, url_prefix="/api/base")
 
+GRID_WIDTH = 20
+GRID_HEIGHT = 15
+
 
 ### returns the entire base of self
 @base_bp.get("/")
@@ -20,6 +23,8 @@ def get_all_base_data():
 
     return {
         "status": "success",
+        "gold": user.gold or 0,
+        "elixir": user.elixir or 0,
         "buildings":[
             {
                 "building_id": building.b_id,
@@ -95,7 +100,7 @@ def change_position():
 
     base = user.base
     if not base: return {"status": "No base"}, 404
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     b_id = data.get("building_id")
     x = data.get("x")
     y = data.get("y")
@@ -103,13 +108,30 @@ def change_position():
 
     building = base.buildings.filter(b_id=b_id).first()
     if not building: return {"status": "No building found"}, 404
+    if (
+        not isinstance(x, int)
+        or isinstance(x, bool)
+        or not isinstance(y, int)
+        or isinstance(y, bool)
+    ):
+        return {"status": "Position must be integers"}, 400
+    if x < 0 or y < 0 or x >= GRID_WIDTH or y >= GRID_HEIGHT:
+        return {"status": "Position out of bounds"}, 400
 
     try:
         for _building in base.buildings:
-            if _building.position.x == x and _building.position.y == y:
-                return {"error": "Position already occupied"}, 409
-        building.position.x = x
-        building.position.y = y
+            if (
+                _building.b_id != building.b_id
+                and _building.position is not None
+                and _building.position.x == x
+                and _building.position.y == y
+            ):
+                return {"status": "Position already occupied"}, 409
+        if building.position is None:
+            building.position = Position(x=x, y=y)
+        else:
+            building.position.x = x
+            building.position.y = y
         base.save()
         return {
             "success": "success",
@@ -118,34 +140,35 @@ def change_position():
     except Exception as e:
         return {"status": f"{str(e)}"}, 403
 
-# add a block
-@base_bp.post("/add")
-@jwt_required()
-def add_block():
-    user = User.objects(user_id=get_jwt_identity()).first()
-    if not user: return {"status": "no such user"}, 404
-
-    if not user.base: return {"status": "User has no base"}, 404
-
-    data = request.get_json()
-
-    block = data.get("block")
-    positionx = data.get("x")
-    positiony = data.get("y")
-
-    if not block: return {"status": "No block"}, 400
-    if positionx is None: return {"status": "No positionx"}, 400
-    if positiony is None: return {"status": "No positiony"}, 400
-    try:
-        for building in user.base.buildings:
-            if building.position.x == positionx and building.position.y == positiony:
-                return {"error": "Position already occupied"}, 409
-        building = Building(
-            b_type=block,
-            position = Position(x=positionx, y=positiony)
-        )
-        user.base.buildings.append(building)
-        user.base.save()
-        return {"status": "success"}
-    except Exception as e:
-        return {"status": f"{str(e)}"}, 400
+# Direct building creation is disabled. Buildings are acquired through /api/shop/buy.
+# # add a block
+# @base_bp.post("/add")
+# @jwt_required()
+# def add_block():
+#     user = User.objects(user_id=get_jwt_identity()).first()
+#     if not user: return {"status": "no such user"}, 404
+#
+#     if not user.base: return {"status": "User has no base"}, 404
+#
+#     data = request.get_json()
+#
+#     block = data.get("block")
+#     positionx = data.get("x")
+#     positiony = data.get("y")
+#
+#     if not block: return {"status": "No block"}, 400
+#     if positionx is None: return {"status": "No positionx"}, 400
+#     if positiony is None: return {"status": "No positiony"}, 400
+#     try:
+#         for building in user.base.buildings:
+#             if building.position.x == positionx and building.position.y == positiony:
+#                 return {"error": "Position already occupied"}, 409
+#         building = Building(
+#             b_type=block,
+#             position = Position(x=positionx, y=positiony)
+#         )
+#         user.base.buildings.append(building)
+#         user.base.save()
+#         return {"status": "success"}
+#     except Exception as e:
+#         return {"status": f"{str(e)}"}, 400
