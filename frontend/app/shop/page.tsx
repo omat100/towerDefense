@@ -69,7 +69,7 @@ export default function ShopPage() {
 
             setSuccess(
                 result.message ??
-                    `${item} purchased. It was placed at (0, 0) — open your base to move it.`
+                    `${item} purchased. It was placed at the first free cell — open your base to move it.`
             );
 
             try {
@@ -89,62 +89,55 @@ export default function ShopPage() {
     }
 
     return (
-        <main className="min-h-screen bg-[#10131a] p-4 text-white sm:p-6">
-            <div className="mx-auto max-w-6xl">
-                <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                        <h1 className="text-2xl font-bold">Shop</h1>
-                        <p className="text-sm text-gray-400">
-                            Buy buildings, then place them in your base.
+        <main className="td-page">
+            <div className="td-wrap">
+                <header className="td-header">
+                    <div className="td-header-main">
+                        <p className="td-kicker">
+                            {"// Forward Operating Base"}
+                        </p>
+                        <h1 className="td-title">Requisitions</h1>
+                        <p className="td-subtitle">
+                            Buy buildings, then drag them into position in your
+                            base.
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="td-hud">
                         {typeof balances.gold === "number" && (
-                            <span className="rounded-lg border border-[#303746] bg-[#191e29] px-3 py-2 text-sm text-gray-300">
-                                Gold{" "}
-                                <b className="text-[#facc15]">
-                                    {balances.gold}
-                                </b>
+                            <span className="td-stat td-stat-gold">
+                                Gold <b>{balances.gold}</b>
                             </span>
                         )}
 
                         {typeof balances.elixir === "number" && (
-                            <span className="rounded-lg border border-[#303746] bg-[#191e29] px-3 py-2 text-sm text-gray-300">
-                                Elixir{" "}
-                                <b className="text-[#a78bfa]">
-                                    {balances.elixir}
-                                </b>
+                            <span className="td-stat td-stat-elixir">
+                                Elixir <b>{balances.elixir}</b>
                             </span>
                         )}
 
-                        <Link
-                            href="/base"
-                            className="rounded-lg border border-[#303746] bg-[#191e29] px-4 py-2 text-sm font-semibold text-gray-200 transition hover:border-[#1c7c4f] hover:text-white"
-                        >
+                        <Link href="/base" className="td-btn td-btn-ghost">
                             Back to Base
                         </Link>
                     </div>
                 </header>
 
-                <div className="mb-5 rounded-xl border border-[#303746] bg-[#191e29] px-4 py-3 text-sm text-gray-400">
-                    Purchased buildings are placed at{" "}
-                    <span className="font-semibold text-gray-200">(0, 0)</span>{" "}
-                    in your base. Open the base page to drag them into position.
+                <div className="td-note">
+                    New construction is auto-placed at the{" "}
+                    <b>first free cell</b>. Open the base page to drag it into
+                    position.
                 </div>
 
                 {error && (
-                    <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
-                        {error}
-                    </div>
+                    <div className="td-alert td-alert-error">{error}</div>
                 )}
 
                 {success && (
-                    <div className="mb-5 flex flex-col gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-300 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="td-alert td-alert-success td-alert-row">
                         <span>{success}</span>
                         <Link
                             href="/base"
-                            className="w-fit rounded-lg bg-[#105233] px-3 py-1.5 font-semibold text-white transition hover:bg-[#1c7c4f]"
+                            className="td-btn td-btn-primary td-btn-sm"
                         >
                             Go to Base
                         </Link>
@@ -152,37 +145,34 @@ export default function ShopPage() {
                 )}
 
                 {loading ? (
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="td-shop-grid">
                         {[0, 1, 2].map((index) => (
                             <div
                                 key={index}
-                                className="h-64 animate-pulse rounded-xl border border-[#303746] bg-[#191e29]"
+                                className="td-card td-skeleton"
                             />
                         ))}
                     </div>
                 ) : items.length === 0 ? (
-                    <div className="rounded-xl border border-[#303746] bg-[#191e29] p-8 text-center">
-                        <h2 className="text-lg font-semibold">
+                    <div className="td-panel td-empty">
+                        <h2 className="td-panel-title">
                             No shop items available
                         </h2>
-                        <p className="mt-2 text-sm text-gray-400">
+                        <p className="td-muted">
                             The shop has not been stocked yet. Check back soon.
                         </p>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="td-shop-grid">
                         {items.map((item) => {
                             const meta = getBuildingMeta(item.item);
                             const isBuying = buying === item.item;
 
                             return (
-                                <article
-                                    key={item.item}
-                                    className="flex flex-col rounded-xl border border-[#303746] bg-[#191e29] p-5"
-                                >
-                                    <div className="flex items-start gap-4">
+                                <article key={item.item} className="td-card">
+                                    <div className="td-card-head">
                                         <div
-                                            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg text-xl font-bold text-white"
+                                            className="td-card-icon"
                                             style={{
                                                 backgroundColor: meta.color
                                             }}
@@ -191,27 +181,21 @@ export default function ShopPage() {
                                         </div>
 
                                         <div>
-                                            <h2 className="text-lg font-semibold">
+                                            <h2 className="td-card-name">
                                                 {meta.label}
                                             </h2>
-                                            <p className="mt-1 text-sm text-gray-400">
+                                            <p className="td-card-desc">
                                                 {meta.description}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <div className="mt-5 flex flex-wrap gap-2 text-sm">
-                                        <span className="rounded-lg bg-[#10131a] px-3 py-1.5 text-gray-300">
-                                            Gold{" "}
-                                            <b className="text-[#facc15]">
-                                                {item.gold}
-                                            </b>
+                                    <div className="td-costs">
+                                        <span className="td-cost td-cost-gold">
+                                            Gold <b>{item.gold}</b>
                                         </span>
-                                        <span className="rounded-lg bg-[#10131a] px-3 py-1.5 text-gray-300">
-                                            Elixir{" "}
-                                            <b className="text-[#a78bfa]">
-                                                {item.elixir}
-                                            </b>
+                                        <span className="td-cost td-cost-elixir">
+                                            Elixir <b>{item.elixir}</b>
                                         </span>
                                     </div>
 
@@ -219,7 +203,7 @@ export default function ShopPage() {
                                         type="button"
                                         disabled={!item.can_buy || buying !== null}
                                         onClick={() => handleBuy(item.item)}
-                                        className="mt-5 rounded-lg bg-[#105233] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1c7c4f] disabled:cursor-not-allowed disabled:opacity-40"
+                                        className="td-btn td-btn-primary td-buy"
                                     >
                                         {isBuying
                                             ? "Buying..."

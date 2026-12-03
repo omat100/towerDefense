@@ -189,67 +189,58 @@ export default function UserBase() {
         ).length ?? 0;
 
     return (
-        <main className="min-h-screen bg-[#10131a] p-4 text-white sm:p-6">
-            <div className="mx-auto max-w-7xl">
-                <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                        <h1 className="text-2xl font-bold">Your Base</h1>
-                        <p className="text-sm text-gray-400">
+        <main className="td-page">
+            <div className="td-wrap td-wrap-wide">
+                <header className="td-header">
+                    <div className="td-header-main">
+                        <p className="td-kicker">
+                            {"// Tactical Layout"}
+                        </p>
+                        <h1 className="td-title">Your Base</h1>
+                        <p className="td-subtitle">
                             Arrange your defenses and upgrade your buildings.
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="td-hud">
                         {typeof base?.gold === "number" && (
-                            <span className="rounded-lg border border-[#303746] bg-[#191e29] px-3 py-2 text-sm text-gray-300">
-                                Gold{" "}
-                                <b className="text-[#facc15]">
-                                    {base.gold}
-                                </b>
+                            <span className="td-stat td-stat-gold">
+                                Gold <b>{base.gold}</b>
                             </span>
                         )}
 
                         {typeof base?.elixir === "number" && (
-                            <span className="rounded-lg border border-[#303746] bg-[#191e29] px-3 py-2 text-sm text-gray-300">
-                                Elixir{" "}
-                                <b className="text-[#a78bfa]">
-                                    {base.elixir}
-                                </b>
+                            <span className="td-stat td-stat-elixir">
+                                Elixir <b>{base.elixir}</b>
                             </span>
                         )}
 
-                        <span className="rounded-lg border border-[#303746] bg-[#191e29] px-3 py-2 text-sm text-gray-300">
-                            {buildingCount} building
-                            {buildingCount === 1 ? "" : "s"}
+                        <span className="td-stat">
+                            Bldgs <b>{buildingCount}</b>
                         </span>
 
                         <button
                             type="button"
                             onClick={handleRefresh}
                             disabled={busy}
-                            className="rounded-lg border border-[#303746] bg-[#191e29] px-4 py-2 text-sm font-semibold text-gray-200 transition hover:border-[#1c7c4f] hover:text-white disabled:opacity-40"
+                            className="td-btn td-btn-ghost"
                         >
                             Refresh
                         </button>
 
-                        <Link
-                            href="/shop"
-                            className="rounded-lg bg-[#105233] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1c7c4f]"
-                        >
+                        <Link href="/shop" className="td-btn td-btn-primary">
                             Shop
                         </Link>
                     </div>
                 </header>
 
                 {error && (
-                    <div className="mb-5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
-                        {error}
-                    </div>
+                    <div className="td-alert td-alert-error">{error}</div>
                 )}
 
-                <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
-                    <section className="rounded-xl border border-[#303746] bg-[#191e29] p-3">
-                        <div className="mb-3 flex flex-wrap items-center gap-2">
+                <div className="td-base-grid">
+                    <section className="td-board">
+                        <div className="td-toolbar">
                             <select
                                 value={buildingType}
                                 onChange={(e) => {
@@ -257,7 +248,7 @@ export default function UserBase() {
                                         setBuildingType(e.target.value);
                                     }
                                 }}
-                                className="rounded-lg border border-[#303746] bg-[#10131a] px-3 py-2 text-sm text-gray-200 outline-none focus:border-[#1c7c4f]"
+                                className="td-select"
                             >
                                 {BUILDING_TYPES.map((type) => (
                                     <option key={type} value={type}>
@@ -273,7 +264,7 @@ export default function UserBase() {
                                     setSelected(null);
                                     setPlacing(!placing);
                                 }}
-                                className="rounded-lg bg-[#105233] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1c7c4f] disabled:opacity-40"
+                                className="td-btn td-btn-primary"
                             >
                                 {placing ? "Cancel placement" : "Add building"}
                             </button>
@@ -283,7 +274,7 @@ export default function UserBase() {
                                     type="button"
                                     disabled={busy}
                                     onClick={handleUpgrade}
-                                    className="rounded-lg border border-[#303746] bg-[#10131a] px-4 py-2 text-sm font-semibold text-gray-200 transition hover:border-[#1c7c4f] hover:text-white disabled:opacity-40"
+                                    className="td-btn td-btn-ghost"
                                 >
                                     Upgrade to level{" "}
                                     {selectedBuilding.building_level + 1}
@@ -292,20 +283,16 @@ export default function UserBase() {
                         </div>
 
                         {placing && (
-                            <p className="mb-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-300">
+                            <p className="td-note td-note-inline">
                                 Click an empty cell to place a {buildingType}.
                             </p>
                         )}
 
-                        {busy && (
-                            <p className="mb-3 text-sm text-gray-400">
-                                Saving...
-                            </p>
-                        )}
+                        {busy && <p className="td-busy">Saving...</p>}
 
-                        <div className="w-full overflow-x-auto">
+                        <div className="td-board-scroll">
                             {loading ? (
-                                <div className="flex h-[600px] min-w-[800px] items-center justify-center rounded-lg bg-[#263b2b] text-sm text-gray-300">
+                                <div className="td-board-loading">
                                     Loading base...
                                 </div>
                             ) : (
@@ -341,7 +328,7 @@ export default function UserBase() {
                                         <Rect
                                             width={WIDTH}
                                             height={HEIGHT}
-                                            fill="#263b2b"
+                                            fill="#1c2619"
                                         />
 
                                         {Array.from(
@@ -355,7 +342,7 @@ export default function UserBase() {
                                                         i * GRID,
                                                         HEIGHT
                                                     ]}
-                                                    stroke="#526b50"
+                                                    stroke="#3a4a33"
                                                 />
                                             )
                                         )}
@@ -371,7 +358,7 @@ export default function UserBase() {
                                                         WIDTH,
                                                         i * GRID
                                                     ]}
-                                                    stroke="#526b50"
+                                                    stroke="#3a4a33"
                                                 />
                                             )
                                         )}
@@ -479,19 +466,19 @@ export default function UserBase() {
                         </div>
                     </section>
 
-                    <aside className="space-y-4">
-                        <section className="rounded-xl border border-[#303746] bg-[#191e29] p-4">
-                            <h2 className="mb-3 font-semibold">
+                    <aside className="td-side">
+                        <section className="td-panel td-panel-pad">
+                            <h2 className="td-panel-title">
                                 {selectedBuilding
                                     ? "Selected building"
                                     : "Building details"}
                             </h2>
 
                             {selectedBuilding && selectedMeta ? (
-                                <div className="space-y-3 text-sm">
-                                    <div className="flex items-center gap-3">
+                                <div>
+                                    <div className="td-detail-head">
                                         <div
-                                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg font-bold text-white"
+                                            className="td-mini-icon"
                                             style={{
                                                 backgroundColor:
                                                     selectedMeta.color
@@ -500,57 +487,57 @@ export default function UserBase() {
                                             {selectedMeta.letter}
                                         </div>
                                         <div>
-                                            <p className="font-semibold">
+                                            <p className="td-detail-name">
                                                 {selectedMeta.label}
                                             </p>
-                                            <p className="text-gray-400">
+                                            <p className="td-detail-sub">
                                                 Level{" "}
                                                 {selectedBuilding.building_level}
                                             </p>
                                         </div>
                                     </div>
 
-                                    <p className="text-gray-400">
+                                    <p className="td-detail-row">
                                         Position: (
                                         {selectedBuilding.position.x},{" "}
                                         {selectedBuilding.position.y})
                                     </p>
 
                                     {selectedMeta.description && (
-                                        <p className="text-gray-400">
+                                        <p className="td-detail-row">
                                             {selectedMeta.description}
                                         </p>
                                     )}
 
-                                    <div className="flex flex-wrap gap-2 pt-1">
+                                    <div className="td-detail-actions">
                                         <button
                                             type="button"
                                             disabled={busy}
                                             onClick={handleUpgrade}
-                                            className="rounded-lg bg-[#105233] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#1c7c4f] disabled:opacity-40"
+                                            className="td-btn td-btn-primary td-btn-sm"
                                         >
                                             Upgrade
                                         </button>
                                         <button
                                             type="button"
                                             onClick={() => setSelected(null)}
-                                            className="rounded-lg border border-[#303746] px-3 py-2 text-sm font-semibold text-gray-300 transition hover:border-[#1c7c4f] hover:text-white"
+                                            className="td-btn td-btn-ghost td-btn-sm"
                                         >
                                             Deselect
                                         </button>
                                     </div>
                                 </div>
                             ) : (
-                                <p className="text-sm text-gray-400">
+                                <p className="td-muted">
                                     Click a building on the grid to see its
                                     details.
                                 </p>
                             )}
                         </section>
 
-                        <section className="rounded-xl border border-[#303746] bg-[#191e29] p-4">
-                            <h2 className="mb-3 font-semibold">How to play</h2>
-                            <ol className="list-decimal space-y-2 pl-4 text-sm text-gray-400">
+                        <section className="td-panel td-panel-pad">
+                            <h2 className="td-panel-title">How to play</h2>
+                            <ol className="td-steps">
                                 <li>
                                     Buy new buildings from the Shop or with
                                     the Add building button.
@@ -564,32 +551,30 @@ export default function UserBase() {
                             </ol>
                         </section>
 
-                        <section className="rounded-xl border border-[#303746] bg-[#191e29] p-4">
-                            <h2 className="mb-3 font-semibold">
-                                Base summary
-                            </h2>
-                            <dl className="space-y-2 text-sm text-gray-400">
-                                <div className="flex items-center justify-between">
+                        <section className="td-panel td-panel-pad">
+                            <h2 className="td-panel-title">Base summary</h2>
+                            <dl className="td-summary">
+                                <div className="td-summary-row">
                                     <dt>Total buildings</dt>
-                                    <dd className="font-semibold text-gray-200">
+                                    <dd className="td-summary-value">
                                         {buildingCount}
                                     </dd>
                                 </div>
-                                <div className="flex items-center justify-between">
+                                <div className="td-summary-row">
                                     <dt>Walls</dt>
-                                    <dd className="font-semibold text-gray-200">
+                                    <dd className="td-summary-value">
                                         {wallCount}
                                     </dd>
                                 </div>
-                                <div className="flex items-center justify-between">
+                                <div className="td-summary-row">
                                     <dt>Cannons</dt>
-                                    <dd className="font-semibold text-gray-200">
+                                    <dd className="td-summary-value">
                                         {cannonCount}
                                     </dd>
                                 </div>
-                                <div className="flex items-center justify-between">
+                                <div className="td-summary-row">
                                     <dt>Towers</dt>
-                                    <dd className="font-semibold text-gray-200">
+                                    <dd className="td-summary-value">
                                         {towerCount}
                                     </dd>
                                 </div>
