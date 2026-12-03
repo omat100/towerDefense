@@ -21,8 +21,8 @@ def get_items():
             {
                 "item": item.building_type,
                 "gold": item.gold_cost,
-                "elixer": item.elixir_cost,
-                "can_buy": gold >= item.gold_cost and elixir >= item.elixir_cost
+                "elixir": item.elixir_cost,
+                "can_buy": gold > item.gold_cost and elixir > item.elixir_cost
             } for item in shop_item
         ]
     }
@@ -32,7 +32,8 @@ def get_items():
 def buy_item():
     user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No user found"}, 404
-    
+
+    if not user.base: return {"status": "user has no base"}, 404
     data = request.get_json()
     item = data.get("item")
     
@@ -40,11 +41,12 @@ def buy_item():
     shop_item = ShopItem.objects(building_type=item).first()
     if not shop_item: return {"status": f"No {item} found"}, 404
 
-    if shop_item.gold_cost >= user.gold or shop_item.elixir_cost >= user.elixir:
+    if shop_item.gold_cost > user.gold or shop_item.elixir_cost > user.elixir:
         return{"status": "item not affordable"}, 403
 
     user.gold -= shop_item.gold_cost
     user.elixir -= shop_item.elixir_cost
+    user.save()
 
     building = Building(
         b_type=item,
@@ -52,8 +54,8 @@ def buy_item():
     )
 
     try:
-        for building in user.base.buildings:
-            if building.position.x == 0 and building.position.y == 0:
+        for _building in user.base.buildings:
+            if _building.position.x == 0 and _building.position.y == 0:
                 return {"error": "Please free 0, 0 for adding an item"}, 409
         user.base.buildings.append(building)
         user.base.save()
