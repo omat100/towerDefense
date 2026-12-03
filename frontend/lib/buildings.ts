@@ -1,4 +1,11 @@
-export type BuildingType = "Wall" | "Cannon" | "Tower";
+export type BuildingType =
+    | "Wall"
+    | "Cannon"
+    | "Tower"
+    | "GoldMine"
+    | "GoldStorage"
+    | "ElixirMine"
+    | "ElixirStorage";
 
 export interface BuildingMeta {
     label: string;
@@ -25,10 +32,42 @@ export const BUILDING_META: Record<BuildingType, BuildingMeta> = {
         letter: "T",
         color: "#3b82f6",
         description: "A long-range defense that picks off attackers from afar."
+    },
+    GoldMine: {
+        label: "Gold Mine",
+        letter: "g",
+        color: "#b08d3f",
+        description: "A gold production site. Turns ore into spendable gold."
+    },
+    GoldStorage: {
+        label: "Gold Storage",
+        letter: "G",
+        color: "#8a6f2f",
+        description: "A reinforced vault for holding gold."
+    },
+    ElixirMine: {
+        label: "Elixir Mine",
+        letter: "e",
+        color: "#7d6b9e",
+        description: "An elixir production site. Extracts elixir from the ground."
+    },
+    ElixirStorage: {
+        label: "Elixir Storage",
+        letter: "E",
+        color: "#5f527a",
+        description: "A sealed tank for holding elixir."
     }
 };
 
-export const BUILDING_TYPES: BuildingType[] = ["Wall", "Cannon", "Tower"];
+export const BUILDING_TYPES: BuildingType[] = [
+    "Wall",
+    "Cannon",
+    "Tower",
+    "GoldMine",
+    "GoldStorage",
+    "ElixirMine",
+    "ElixirStorage"
+];
 
 export function isBuildingType(value: string): value is BuildingType {
     return BUILDING_TYPES.includes(value as BuildingType);
