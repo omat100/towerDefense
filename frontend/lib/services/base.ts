@@ -1,9 +1,10 @@
 
 import { apiRequest } from "../api";
+import type { BuildingType } from "../buildings";
 
 export interface Building {
     building_id: string;
-    building_type: string;
+    building_type: BuildingType;
     building_level: number;
     position: {
         x: number;
@@ -13,6 +14,9 @@ export interface Building {
 
 export interface Base {
     status: string;
+    gold?: number;
+    elixir?: number;
+    town_hall_level?: number;
     buildings: Building[];
 }
 
@@ -54,7 +58,7 @@ export function changeBuildingPosition(
 
 export function addBuilding(
     token: string,
-    block: string,
+    block: BuildingType,
     x: number,
     y: number
 ) {
