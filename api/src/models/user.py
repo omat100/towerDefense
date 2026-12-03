@@ -22,6 +22,8 @@ class User(Document):
     role = StringField(choices=ROLES, default="PLAYER")
     clan = ReferenceField(Clan, required=False, null=True)
     base = ReferenceField(Base, reverse_delete_rule=CASCADE)
+    gold = IntField(default=1000, min_value=0)
+    elixir = IntField(default=1000, min_value=0)
 
     def to_dict(self):
         return {
