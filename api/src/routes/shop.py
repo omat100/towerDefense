@@ -11,7 +11,7 @@ shop_bp = Blueprint("shop", __name__, url_prefix="/api/shop")
 @shop_bp.get("/items")
 @jwt_required()
 def get_items():
-    user = User(user_id=get_jwt_identity()).first()
+    user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No user found"}, 404
     shop_item = ShopItem.objects()
     gold = user.gold
@@ -40,11 +40,11 @@ def buy_item():
     shop_item = ShopItem.objects(building_type=item).first()
     if not shop_item: return {"status": f"No {item} found"}, 404
 
-    if shop_item.gold_cost >= user.gold or shop_item.elixir >= user.elixir:
+    if shop_item.gold_cost >= user.gold or shop_item.elixir_cost >= user.elixir:
         return{"status": "item not affordable"}, 403
 
     user.gold -= shop_item.gold_cost
-    user.elixer -= shop_item.elixir_cost
+    user.elixir -= shop_item.elixir_cost
 
     building = Building(
         b_type=item,
@@ -55,7 +55,7 @@ def buy_item():
         for building in user.base.buildings:
             if building.position.x == 0 and building.position.y == 0:
                 return {"error": "Please free 0, 0 for adding an item"}, 409
-        user.base.building.append(building)
+        user.base.buildings.append(building)
         user.base.save()
         return{
             "status": "success",
