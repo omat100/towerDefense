@@ -12,6 +12,10 @@ SHOP_ITEMS = [
     {"building_type": "Wall", "gold_cost": 50, "elixir_cost": 0},
     {"building_type": "Cannon", "gold_cost": 150, "elixir_cost": 20},
     {"building_type": "Tower", "gold_cost": 200, "elixir_cost": 40},
+    {"building_type": "GoldMine", "gold_cost": 150, "elixir_cost": 0},
+    {"building_type": "GoldStorage", "gold_cost": 200, "elixir_cost": 0},
+    {"building_type": "ElixirMine", "gold_cost": 0, "elixir_cost": 150},
+    {"building_type": "ElixirStorage", "gold_cost": 0, "elixir_cost": 200},
 ]
 
 

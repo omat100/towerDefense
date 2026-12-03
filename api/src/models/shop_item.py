@@ -1,6 +1,14 @@
 from mongoengine import Document, StringField, IntField
 
-BUILDINGS = ("Wall", "Cannon", "Tower")
+BUILDINGS = (
+    "Wall",
+    "Cannon",
+    "Tower",
+    "GoldMine",
+    "GoldStorage",
+    "ElixirMine",
+    "ElixirStorage",
+)
 
 class ShopItem(Document):
     building_type = StringField(choices=BUILDINGS, required=True, unique=True)

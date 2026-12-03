@@ -2,7 +2,13 @@ from mongoengine import Document, EmbeddedDocument, StringField, EmbeddedDocumen
 import uuid
 
 BUILDINGS = (
-    "Wall","Cannon", "Tower"
+    "Wall",
+    "Cannon",
+    "Tower",
+    "GoldMine",
+    "GoldStorage",
+    "ElixirMine",
+    "ElixirStorage",
 )
 
 class Position(EmbeddedDocument):

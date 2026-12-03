@@ -1,6 +1,7 @@
 from flask import Blueprint, request
 
 from ..models.user import User
+from ..models.attack import Army, TROOPS
 from .. models.base import Base
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
@@ -22,6 +23,28 @@ def _get_enemy(trophies, user_id, _range=250, attempts=0):
 
 def _calculate(number: int, ways=5):
     return int(number/ways);
+
+
+### returns the current player's troop roster and counts
+@attack_bp.get("/troops")
+@jwt_required()
+def get_troops():
+    user = User.objects(user_id=get_jwt_identity()).first()
+    if not user: return {"status": "No user found"}, 404
+
+    army = Army.objects(user_id=user.user_id).first()
+    counts = {
+        troop.troop_type: troop.count
+        for troop in (army.troops if army else [])
+    }
+
+    return {
+        "status": "success",
+        "troops": [
+            {"type": troop_type, "count": counts.get(troop_type, 0)}
+            for troop_type in TROOPS
+        ]
+    }, 200
 
 
 @attack_bp.get("/base")
