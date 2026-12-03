@@ -6,12 +6,12 @@ import { Stage, Layer, Rect, Text, Group, Line } from "react-konva";
 
 import {
     getSelfBase,
-    addBuilding,
     changeBuildingPosition,
     upgradeBuilding,
     type Building,
     type Base
 } from "@/lib/services/base";
+import { buyItem } from "@/lib/services/shop";
 import {
     BUILDING_TYPES,
     getBuildingMeta,
@@ -101,12 +101,12 @@ export default function UserBase() {
         setError("");
 
         try {
-            await addBuilding(token, buildingType, x, y);
+            await buyItem(token, buildingType, x, y);
             await refreshBase();
             setPlacing(false);
         } catch (err) {
             setError(
-                err instanceof Error ? err.message : "Failed to add building"
+                err instanceof Error ? err.message : "Failed to buy building"
             );
         } finally {
             setBusy(false);
@@ -551,10 +551,13 @@ export default function UserBase() {
                         <section className="rounded-xl border border-[#303746] bg-[#191e29] p-4">
                             <h2 className="mb-3 font-semibold">How to play</h2>
                             <ol className="list-decimal space-y-2 pl-4 text-sm text-gray-400">
-                                <li>Buy new buildings from the Shop.</li>
                                 <li>
-                                    Purchased buildings appear at (0, 0) in
-                                    your base.
+                                    Buy new buildings from the Shop or with
+                                    the Add building button.
+                                </li>
+                                <li>
+                                    A purchased building appears in the cell
+                                    you choose.
                                 </li>
                                 <li>Drag a building to move it.</li>
                                 <li>Select a building to upgrade it.</li>

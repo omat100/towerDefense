@@ -55,16 +55,3 @@ export function changeBuildingPosition(
         body: { building_id, x, y }
     });
 }
-
-export function addBuilding(
-    token: string,
-    block: BuildingType,
-    x: number,
-    y: number
-) {
-    return apiRequest<{ status: string }>("/api/base/add", {
-        method: "POST",
-        token,
-        body: { block, x, y }
-    });
-}
