@@ -4,6 +4,9 @@ interface LoginResponse {
     access_token?: string;
     status?: string;
     message?: string;
+    user?: {
+        username?: string;
+    };
 }
 
 export async function login(data: object){
@@ -13,6 +16,9 @@ export async function login(data: object){
     });
     if (response.access_token) {
         localStorage.setItem("token", response.access_token);
+    }
+    if (response.user?.username) {
+        localStorage.setItem("username", response.user.username);
     }
     return response;
 }

@@ -7,6 +7,7 @@ export default function LogoutButton() {
 
     function handleLogout() {
         localStorage.removeItem("token");
+        localStorage.removeItem("username");
         router.replace("/auth");
     }
 

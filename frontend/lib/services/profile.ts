@@ -1,21 +1,16 @@
 import { apiRequest } from "../api";
 
-interface ProfileResponse {
-    token?: string;
-    status?: string;
-    message?: string;
+export interface UserProfile {
+    user_id?: string;
+    username?: string;
+    clan?: string | null;
+    role?: string | null;
+    trophies?: number;
 }
 
-export async function getUser(token: string, username: string) {
-    const response = await fetch(
-        `http://localhost:6050/api/user/user?username=${encodeURIComponent(username)}`,
-        {
-            method: "GET",
-            headers: {
-                "Authorization": `Bearer ${token}`
-            }
-        }
+export function getUser(token: string, username: string) {
+    return apiRequest<UserProfile>(
+        `/api/user/user?username=${encodeURIComponent(username)}`,
+        { token }
     );
-
-    return response.json();
 }
