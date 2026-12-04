@@ -29,7 +29,7 @@ def get_troops():
             troops=[
             Troop(troop_type=troop, count=count)
             for troop, count in STARTER_TROOPS.items()
-    ])
+        ])
         army.save()
     return {
         "status": "success",
