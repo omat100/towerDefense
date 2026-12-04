@@ -194,7 +194,7 @@ export default function UserBase() {
                 <header className="td-header">
                     <div className="td-header-main">
                         <p className="td-kicker">
-                            {"// Tactical Layout"}
+                            {" Tactical Layout"}
                         </p>
                         <h1 className="td-title">Your Base</h1>
                         <p className="td-subtitle">

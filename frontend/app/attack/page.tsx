@@ -625,7 +625,7 @@ export default function AttackPage() {
                 <header className="td-header">
                     <div className="td-header-main">
                         <p className="td-kicker">
-                            {"// Raid Command"}
+                            {" Raid Command"}
                         </p>
                         <h1 className="td-title">Attack</h1>
                         <p className="td-subtitle">

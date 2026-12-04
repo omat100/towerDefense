@@ -122,7 +122,7 @@ export default function Profile() {
                 <header className="td-header">
                     <div className="td-header-main">
                         <p className="td-kicker">
-                            {"// Commander Dossier"}
+                            {" Commander Dossier"}
                         </p>
                         <h1 className="td-title">Profile</h1>
                         <p className="td-subtitle">

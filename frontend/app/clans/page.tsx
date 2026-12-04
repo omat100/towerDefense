@@ -315,7 +315,7 @@ export default function Clan() {
                 <header className="td-header">
                     <div className="td-header-main">
                         <p className="td-kicker">
-                            {"// Clan Operations"}
+                            {" Clan Operations"}
                         </p>
                         <h1 className="td-title">Clan Hall</h1>
                         <p className="td-subtitle">

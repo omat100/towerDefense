@@ -71,7 +71,7 @@ export default function Auth() {
 
                             <div className="login-heading">
                                 <h3>Tower Defense</h3>
-                                <p>Welcome back, Commander.</p>
+                                <p>Welcome back, Commander</p>
                             </div>
 
                             <div className="form-group">
@@ -95,7 +95,7 @@ export default function Auth() {
                             </div>
 
                             <button type="submit" className="login-button">
-                                Login
+                                Enter the Battlefield
                             </button>
 
                             <p className="register-link">
