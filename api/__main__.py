@@ -23,7 +23,7 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app, resources={
     r"/api/*": {
-        "origins": "http://localhost:3000",
+        "origins": "https://tower-defense-roan-gamma.vercel.app",
         "allow_headers": ["Content-Type", "Authorization"],
         "methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
     }
