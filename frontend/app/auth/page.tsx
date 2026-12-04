@@ -66,7 +66,7 @@ export default function Auth() {
                     </div>
 
                     {/* RIGHT: Login form */}
-                    <div className="auth-right">
+                    <div className="auth-right login-background">
                         <form onSubmit={handleLogin} className="login-form">
 
                             <div className="login-heading">
