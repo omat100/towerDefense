@@ -19,12 +19,16 @@ GRID_HEIGHT = 15
 ### choosing an enemy function
 def _get_enemy(trophies, user_id, _range=250, attempts=0):
     if trophies < 0: return None
-    opponents = User.objects(
+    queryset = User.objects(
         trophies__gte=max(0, trophies - _range),
         trophies__lte=trophies + _range,
         user_id__ne=user_id,
         base__ne=None
-    ).order_by("?").first()
+    )
+    opponents = next(
+        queryset.aggregate({"$sample": {"size": 1}}),
+        None
+    )
     if opponents is None:
         if attempts > 5: return User.objects(user_id__ne=user_id, base__ne=None).order_by("?").first()
         return _get_enemy(trophies, user_id, _range+100, attempts+1)
