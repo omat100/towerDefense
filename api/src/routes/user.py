@@ -66,3 +66,26 @@ def get_profile():
         "trophies": user.trophies
     }, 200
 
+
+@user_bp.get("/search")
+@jwt_required()
+def search_user():
+    temp = User.objects(user_id=get_jwt_identity())
+    if not temp: return {"status": "No such user exist"}, 404
+
+    query = (request.args.get("username") or "").strip()
+
+    if not query: users = User.objects().limit(6)
+    else: users = User.objects(username__icontains=query).order_by("-trophies").limit(6)
+
+    return {
+        "status": "success",
+        "users": [
+            {
+                "username": user.username,
+                "trophies": user.trophies,
+                "clan": user.clan.clan_name if user.clan else None
+            } for user in users
+        ]
+    }, 200
+
