@@ -30,7 +30,7 @@ def _get_enemy(trophies, user_id, _range=250, attempts=0):
         None
     )
     if opponents:
-        opponents = User.objects(user_id=opponents["user_id"]).first()
+        opponents = User.objects(pk=opponents["_id"]).first()
 
     if opponents is None:
         if attempts > 5: return User.objects(user_id__ne=user_id, base__ne=None).order_by("?").first()
