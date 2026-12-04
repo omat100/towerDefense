@@ -13,8 +13,8 @@ clan_bp = Blueprint("clan", __name__, url_prefix="/api/clan")
 POWER_ORDER = {
     "MEMBER": 0,
     "ELDER": 1,
-    "CO-LEADER": 2,
-    "CO-LEADER": 2,
+    "COLEADER": 2,
+    "COLEADER": 2,
     "LEADER": 3,
 }
 
@@ -37,14 +37,14 @@ def _permission_denied():
     return {"status": "failed", "message": "Permission denied"}, 403
 
 @clan_bp.post("/add")
-@role_required("LEADER", "CO-LEADER")
+@role_required("LEADER", "COLEADER")
 def add_user():
     user_id = get_jwt_identity()
     data = request.get_json(silent=True) or {}
 
     user = User.objects(user_id=user_id).first()
     if not user: return {"status": "No such user"}, 404
-    if not _has_clan_role(user, "LEADER", "CO-LEADER"): return _permission_denied()
+    if not _has_clan_role(user, "LEADER", "COLEADER"): return _permission_denied()
     if not user.clan: return {"status": "user has no clan"}, 403
 
     clan = user.clan
@@ -92,14 +92,14 @@ def add_user():
 
 # this is not a delete funcition
 @clan_bp.post("/remove")
-@role_required("LEADER", "CO-LEADER", "ELDER")
+@role_required("LEADER", "COLEADER", "ELDER")
 def remove_from_clan():
     user_id = get_jwt_identity()
     data = request.get_json(silent=True) or {}
     
     user = User.objects(user_id=user_id).first()
     if not user: return {"status": "No such user found"}, 404
-    if not _has_clan_role(user, "LEADER", "CO-LEADER", "ELDER"):
+    if not _has_clan_role(user, "LEADER", "COLEADER", "ELDER"):
         return _permission_denied()
     
     clan_ = user.clan
@@ -160,11 +160,11 @@ def create_clan():
 
         
 @clan_bp.patch("/change-role")
-@role_required("LEADER", "CO-LEADER")
+@role_required("LEADER", "COLEADER")
 def change_user_role():
     user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No such user"}, 404
-    if not _has_clan_role(user, "LEADER", "CO-LEADER"):
+    if not _has_clan_role(user, "LEADER", "COLEADER"):
         return _permission_denied()
     if not user.clan: return {"status": "User has no clan"}, 403
 
@@ -174,9 +174,9 @@ def change_user_role():
 
     if not requested_username: return {"status": "No requested username"}, 400
     if not new_role: return {"status": "No role"}, 400
-    if new_role not in ["MEMBER", "ELDER", "CO-LEADER", "CO-LEADER"]:
+    if new_role not in ["MEMBER", "ELDER", "COLEADER", "COLEADER"]:
         return {"status": "No known role"}, 400
-    if new_role == "CO-LEADER": new_role = "CO-LEADER"
+    if new_role == "COLEADER": new_role = "COLEADER"
 
     requested_user = User.objects(username=requested_username).first()
     if not requested_user: return {"status": "No such user"}, 404
@@ -241,7 +241,7 @@ def get_my_clan():
 def get_join_requests():
     user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No such user"}, 404
-    if not _has_clan_role(user, "LEADER", "CO-LEADER"):
+    if not _has_clan_role(user, "LEADER", "COLEADER"):
         return _permission_denied()
     if not user.clan: return {"status": "User has no clan"}, 403
 

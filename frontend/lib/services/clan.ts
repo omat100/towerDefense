@@ -110,7 +110,7 @@ export function removeClanMember(token: string, username: string) {
 export function changeClanRole(
     token: string,
     username: string,
-    role: "MEMBER" | "ELDER" | "CO-LEADER"
+    role: "MEMBER" | "ELDER" | "COLEADER"
 ) {
     return apiRequest<ClanActionResponse>("/api/clan/change-role", {
         method: "PATCH",

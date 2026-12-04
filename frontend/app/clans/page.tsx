@@ -19,7 +19,7 @@ import {
     type ClanSummary
 } from "@/lib/services/clan";
 
-const MANAGEMENT_ROLES = ["LEADER", "CO-LEADER", "CO-LEADER"];
+const MANAGEMENT_ROLES = ["LEADER", "COLEADER", "COLEADER"];
 const MODERATION_ROLES = [...MANAGEMENT_ROLES, "ELDER"];
 
 function memberName(member: ClanMember) {
@@ -92,7 +92,7 @@ export default function Clan() {
     const [clanResults, setClanResults] = useState<ClanSummary[]>([]);
     const [searchingClans, setSearchingClans] = useState(false);
     const [manageName, setManageName] = useState("");
-    const [newRole, setNewRole] = useState<"MEMBER" | "ELDER" | "CO-LEADER">(
+    const [newRole, setNewRole] = useState<"MEMBER" | "ELDER" | "COLEADER">(
         "MEMBER"
     );
 
@@ -720,7 +720,7 @@ export default function Clan() {
                                                                     .value as
                                                                     | "MEMBER"
                                                                     | "ELDER"
-                                                                    | "CO-LEADER"
+                                                                    | "COLEADER"
                                                             )
                                                         }
                                                     >
@@ -730,8 +730,8 @@ export default function Clan() {
                                                         <option value="ELDER">
                                                             Elder
                                                         </option>
-                                                        <option value="CO-LEADER">
-                                                            Co-Leader
+                                                        <option value="COLEADER">
+                                                            COLEADER
                                                         </option>
                                                     </select>
                                                 </>
