@@ -225,9 +225,11 @@ body {
     justify-content: space-between;
     padding: 0 28px;
     height: 64px;
-    background: #105233;
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid #27272a;
+    background: rgba(16, 42, 31, 0.56);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(18px) saturate(145%);
+    border-bottom: 1px solid rgba(190, 225, 198, 0.2);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
 }
 
 /* Logo / title */
