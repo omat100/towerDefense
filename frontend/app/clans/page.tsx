@@ -19,7 +19,7 @@ import {
     type ClanSummary
 } from "@/lib/services/clan";
 
-const MANAGEMENT_ROLES = ["LEADER", "CO_LEADER", "COLEADER"];
+const MANAGEMENT_ROLES = ["LEADER", "COLEADER", "COLEADER"];
 const MODERATION_ROLES = [...MANAGEMENT_ROLES, "ELDER"];
 
 function memberName(member: ClanMember) {
@@ -92,7 +92,7 @@ export default function Clan() {
     const [clanResults, setClanResults] = useState<ClanSummary[]>([]);
     const [searchingClans, setSearchingClans] = useState(false);
     const [manageName, setManageName] = useState("");
-    const [newRole, setNewRole] = useState<"MEMBER" | "ELDER" | "CO_LEADER">(
+    const [newRole, setNewRole] = useState<"MEMBER" | "ELDER" | "COLEADER">(
         "MEMBER"
     );
 
@@ -720,7 +720,7 @@ export default function Clan() {
                                                                     .value as
                                                                     | "MEMBER"
                                                                     | "ELDER"
-                                                                    | "CO_LEADER"
+                                                                    | "COLEADER"
                                                             )
                                                         }
                                                     >
@@ -730,7 +730,7 @@ export default function Clan() {
                                                         <option value="ELDER">
                                                             Elder
                                                         </option>
-                                                        <option value="CO_LEADER">
+                                                        <option value="COLEADER">
                                                             Co-Leader
                                                         </option>
                                                     </select>
