@@ -13,6 +13,7 @@
 #include "defense/Wall.hpp"
 #include "defense/Cannon.hpp"
 #include "defense/Tower.hpp"
+#include "defense/Structure.hpp"
 #include "defense/TownHall.hpp"
 
 namespace {
@@ -41,6 +42,7 @@ const char* defenseTypeName(defense::DefenseType type) {
         case defense::DefenseType::tower:    return "tower";
         case defense::DefenseType::soldier:  return "soldier";
         case defense::DefenseType::townHall: return "townHall";
+        case defense::DefenseType::structure: return "structure";
     }
     return "unknown";
 }
@@ -140,6 +142,10 @@ public:
         addDefense(std::make_unique<defense::Tower>(toLevel(level), x, y));
     }
 
+    void addStructure(int level, float x, float y) {
+        addDefense(std::make_unique<defense::Structure>(toLevel(level), x, y));
+    }
+
     void addTownHall(float x, float y) {
         addDefense(std::make_unique<defense::TownHall>(x, y));
     }
@@ -233,6 +239,7 @@ EMSCRIPTEN_BINDINGS(towerdefense) {
         .function("addWall", &WebGame::addWall)
         .function("addCannon", &WebGame::addCannon)
         .function("addTower", &WebGame::addTower)
+        .function("addStructure", &WebGame::addStructure)
         .function("addTownHall", &WebGame::addTownHall)
         .function("snapshot", &WebGame::snapshot);
 }

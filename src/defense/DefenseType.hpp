@@ -9,6 +9,7 @@ namespace defense{
         cannon = 1,
         tower = 2,
         soldier = 3,
-        townHall = 4
+        townHall = 4,
+        structure = 5
     };
 }

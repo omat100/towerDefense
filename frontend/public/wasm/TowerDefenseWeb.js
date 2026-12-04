@@ -747,7 +747,7 @@ async function createWasm() {
   var HEAPU8;
   var AsciiToString = (ptr) => {
       var origPtr = ptr;
-      var useCache = ptr >= 65536 && ptr < 79502;
+      var useCache = ptr >= 65536 && ptr < 79630;
       if (useCache) {
         var rtn = AsciiToString_cache[origPtr];
         if (rtn != null) {
@@ -2187,7 +2187,7 @@ Originally allocated`); // `.stack` will add "at ..." after this sentence
   
       // Only cache full string reads (when maxBytesToRead is omitted).
       // We use `== null` here since its shorter than `=== undefined`
-      var useCache = maxBytesToRead == null && ptr >= 65536 && ptr < 79502;
+      var useCache = maxBytesToRead == null && ptr >= 65536 && ptr < 79630;
       if (useCache) {
         var rtn = UTF8ToString_cache[ptr];
         if (rtn != null) {

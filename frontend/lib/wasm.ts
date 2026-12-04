@@ -9,6 +9,7 @@ export interface TowerDefenseGame {
     addWall(level: number, x: number, y: number): void;
     addCannon(level: number, x: number, y: number): void;
     addTower(level: number, x: number, y: number): void;
+    addStructure(level: number, x: number, y: number): void;
 
     addTownHall(x: number, y: number): void;
 
