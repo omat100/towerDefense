@@ -372,31 +372,14 @@ body {
     background: var(--td-bg);
 }
 
-/* Dim, war-torn backdrop */
+/* Battlefield backdrop for the main app pages */
 .td-page::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(5, 8, 5, 0.7) 0%,
-            rgba(5, 8, 5, 0.88) 52%,
-            rgba(4, 6, 4, 0.97) 100%
-        ),
-        radial-gradient(
-            circle at 18% 8%,
-            rgba(47, 107, 63, 0.35),
-            transparent 46%
-        ),
-        radial-gradient(
-            circle at 88% 82%,
-            rgba(120, 90, 40, 0.18),
-            transparent 52%
-        ),
-        url("/static/WarFront.jpg") center / cover no-repeat;
-    filter: saturate(0.72) contrast(1.06);
+    background: url("/static/main-battlefield.png") center / cover no-repeat;
+    filter: saturate(0.82) contrast(1.04);
 }
 
 /* Grain + scanlines */

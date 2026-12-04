@@ -4,10 +4,10 @@ from .clan import Clan
 from .base import Base
 from mongoengine import Document, UUIDField, StringField, ReferenceField, IntField, DateTimeField, CASCADE
 
-ROLES = ("LEADER", "COLEADER", "ELDER", "MEMBER", "PLAYER")
+ROLES = ("LEADER", "CO-LEADER", "ELDER", "MEMBER", "PLAYER")
 
 # LEADER = add member and declare war and can kick out everyone (must be always included in war)
-# COLEADER = add member and can kick out elder and member (must be always included in war)
+# CO-LEADER = add member and can kick out elder and member (must be always included in war)
 # ELDER = can kick out member
 # MEMBER = a player with no rights
 # PLAYER = a player without a clan
