@@ -16,6 +16,10 @@ export interface Base {
     status: string;
     gold?: number;
     elixir?: number;
+    gold_capacity?: number;
+    elixir_capacity?: number;
+    gold_per_minute?: number;
+    elixir_per_minute?: number;
     town_hall_level?: number;
     buildings: Building[];
 }

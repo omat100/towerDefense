@@ -206,12 +206,16 @@ export default function UserBase() {
                         {typeof base?.gold === "number" && (
                             <span className="td-stat td-stat-gold">
                                 Gold <b>{base.gold}</b>
+                                {typeof base.gold_capacity === "number" &&
+                                    ` / ${base.gold_capacity}`}
                             </span>
                         )}
 
                         {typeof base?.elixir === "number" && (
                             <span className="td-stat td-stat-elixir">
                                 Elixir <b>{base.elixir}</b>
+                                {typeof base.elixir_capacity === "number" &&
+                                    ` / ${base.elixir_capacity}`}
                             </span>
                         )}
 
@@ -576,6 +580,18 @@ export default function UserBase() {
                                     <dt>Towers</dt>
                                     <dd className="td-summary-value">
                                         {towerCount}
+                                    </dd>
+                                </div>
+                                <div className="td-summary-row">
+                                    <dt>Gold income</dt>
+                                    <dd className="td-summary-value">
+                                        +{base?.gold_per_minute ?? 0} / min
+                                    </dd>
+                                </div>
+                                <div className="td-summary-row">
+                                    <dt>Elixir income</dt>
+                                    <dd className="td-summary-value">
+                                        +{base?.elixir_per_minute ?? 0} / min
                                     </dd>
                                 </div>
                             </dl>

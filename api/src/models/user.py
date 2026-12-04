@@ -1,7 +1,8 @@
 import uuid
+from datetime import datetime
 from .clan import Clan
 from .base import Base
-from mongoengine import Document, UUIDField, StringField, ReferenceField, IntField, CASCADE
+from mongoengine import Document, UUIDField, StringField, ReferenceField, IntField, DateTimeField, CASCADE
 
 ROLES = ("LEADER", "CO_LEADER", "ELDER", "MEMBER", "PLAYER")
 
@@ -24,6 +25,7 @@ class User(Document):
     base = ReferenceField(Base, reverse_delete_rule=CASCADE)
     gold = IntField(default=1000, min_value=0)
     elixir = IntField(default=1000, min_value=0)
+    last_resource_update = DateTimeField(default=datetime.utcnow)
 
     def to_dict(self):
         return {

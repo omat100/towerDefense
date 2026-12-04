@@ -7,6 +7,7 @@ from mongoengine.errors import NotUniqueError
 from ..models.user import User
 from ..models.attack import Army, Troop, TROOPS, STARTER_TROOPS
 from .. models.base import Base
+from ..utils.resources import accrue_resources
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
@@ -95,6 +96,7 @@ def get_troops():
 def get_base():
     user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No such user"}, 404
+    accrue_resources(user)
     opponent = _get_enemy(
         trophies=user.trophies,
         user_id=user.user_id,
@@ -103,6 +105,7 @@ def get_base():
 
     base = opponent.base
     if not base: return {"status": "The enemy has no base"}, 404
+    accrue_resources(opponent)
 
     buildings =[
         {
@@ -144,6 +147,7 @@ def get_base():
 def end_of_battle():
     user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status":"No user found"}, 404
+    accrue_resources(user)
 
     data = request.get_json(silent=True) or {}
     stars = data.get("stars")
@@ -165,6 +169,7 @@ def end_of_battle():
         return {"status": "invalid opponent_id"}, 400
     if opponent is None: return {"status": "No opponent is found"}, 404
     if opponent == user: return{"status": "Cant attack on self"}, 403
+    accrue_resources(opponent)
 
     army = _ensure_army(user.user_id)
     troops = {troop.troop_type: troop for troop in army.troops}

@@ -1,6 +1,7 @@
 from flask import Blueprint, request
 from ..models.base import Base, Building, Position
 from ..models.user import User
+from ..utils.resources import accrue_resources, resource_capacity, resource_rates
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
 base_bp = Blueprint("base", __name__, url_prefix="/api/base")
@@ -58,11 +59,18 @@ def get_all_base_data():
 
     base = user.base
     _ensure_town_hall(base)
+    accrue_resources(user)
+    gold_capacity, elixir_capacity = resource_capacity(base)
+    gold_rate, elixir_rate = resource_rates(base)
 
     return {
         "status": "success",
         "gold": user.gold or 0,
         "elixir": user.elixir or 0,
+        "gold_capacity": gold_capacity,
+        "elixir_capacity": elixir_capacity,
+        "gold_per_minute": gold_rate,
+        "elixir_per_minute": elixir_rate,
         "buildings":[
             {
                 "building_id": building.b_id,
@@ -117,6 +125,7 @@ def upgrade_block():
 
     base = user.base
     if not base: return {"status": "No base"}, 404
+    accrue_resources(user)
 
     building = base.buildings.filter(b_id=b_id).first()
     if not building: return {"status": "No building found"}, 404
@@ -138,6 +147,7 @@ def change_position():
 
     base = user.base
     if not base: return {"status": "No base"}, 404
+    accrue_resources(user)
     data = request.get_json(silent=True) or {}
     b_id = data.get("building_id")
     x = data.get("x")

@@ -3,6 +3,7 @@ from flask import Blueprint, request
 from ..models.user import User
 from ..models.shop_item import ShopItem
 from ..models.base import Building, Position
+from ..utils.resources import accrue_resources
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
 shop_bp = Blueprint("shop", __name__, url_prefix="/api/shop")
@@ -45,6 +46,7 @@ def _first_free_position(base):
 def get_items():
     user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No user found"}, 404
+    accrue_resources(user)
     shop_item = ShopItem.objects()
     gold = user.gold or 0
     elixir = user.elixir or 0
@@ -68,6 +70,7 @@ def buy_item():
     if not user: return {"status": "No user found"}, 404
 
     if not user.base: return {"status": "user has no base"}, 404
+    accrue_resources(user)
     data = request.get_json(silent=True) or {}
     item = data.get("item")
 
