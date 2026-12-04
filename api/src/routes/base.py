@@ -9,6 +9,43 @@ GRID_WIDTH = 20
 GRID_HEIGHT = 15
 
 
+def _ensure_town_hall(base):
+    """Repair bases created before the Town Hall was stored as a building."""
+    if any(building.b_type == "TownHall" for building in base.buildings):
+        return
+
+    occupied = {
+        (building.position.x, building.position.y)
+        for building in base.buildings
+        if building.position is not None
+    }
+    if not occupied:
+        x, y = GRID_WIDTH // 2, GRID_HEIGHT // 2
+    else:
+        cx = sum(px for px, _ in occupied) // len(occupied)
+        cy = sum(py for _, py in occupied) // len(occupied)
+        cells = (
+            (px, py)
+            for py in range(GRID_HEIGHT)
+            for px in range(GRID_WIDTH)
+            if (px, py) not in occupied
+        )
+        position = min(
+            cells,
+            key=lambda c: (c[0] - cx) ** 2 + (c[1] - cy) ** 2,
+            default=None
+        )
+        if position is None: return
+        x, y = position
+
+    base.buildings.append(Building(
+        b_type="TownHall",
+        level=base.town_hall_level or 1,
+        position=Position(x=x, y=y)
+    ))
+    base.save()
+
+
 ### returns the entire base of self
 @base_bp.get("/")
 @jwt_required()
@@ -20,6 +57,7 @@ def get_all_base_data():
     if not user.base: return {"status": "No base found"}, 404
 
     base = user.base
+    _ensure_town_hall(base)
 
     return {
         "status": "success",

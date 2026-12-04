@@ -1,6 +1,6 @@
 from flask import Blueprint, request
 from ..models.user import User
-from ..models.base import Base
+from ..models.base import Base, Building, Position
 from ..models.attack import Army, Troop, STARTER_TROOPS
 from flask_bcrypt import Bcrypt
 from flask_jwt_extended import create_access_token
@@ -47,7 +47,12 @@ def register():
 
     user.save()
     base = Base(
-        buildings=[],
+        buildings=[
+            Building(
+                b_type="TownHall",
+                position=Position(x=10, y=7)
+            )
+        ],
         user_id = user.user_id
     )
     base.save()

@@ -14,6 +14,13 @@ export interface BuildingMeta {
     description: string;
 }
 
+export const TOWN_HALL_META: BuildingMeta = {
+    label: "Town Hall",
+    letter: "TH",
+    color: "#d9b24a",
+    description: "The heart of your base. Protect it."
+};
+
 export const BUILDING_META: Record<BuildingType, BuildingMeta> = {
     Wall: {
         label: "Wall",
@@ -74,6 +81,10 @@ export function isBuildingType(value: string): value is BuildingType {
 }
 
 export function getBuildingMeta(type: string): BuildingMeta {
+    if (type === "TownHall") {
+        return TOWN_HALL_META;
+    }
+
     if (isBuildingType(type)) {
         return BUILDING_META[type];
     }

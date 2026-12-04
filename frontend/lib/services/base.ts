@@ -4,7 +4,7 @@ import type { BuildingType } from "../buildings";
 
 export interface Building {
     building_id: string;
-    building_type: BuildingType;
+    building_type: BuildingType | "TownHall";
     building_level: number;
     position: {
         x: number;

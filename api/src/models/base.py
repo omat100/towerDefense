@@ -2,6 +2,7 @@ from mongoengine import Document, EmbeddedDocument, StringField, EmbeddedDocumen
 import uuid
 
 BUILDINGS = (
+    "TownHall",
     "Wall",
     "Cannon",
     "Tower",
