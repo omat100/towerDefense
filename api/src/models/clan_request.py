@@ -11,7 +11,7 @@ def _utcnow():
 
 class ClanJoinRequest(Document):
 
-    request_id = UUIDField(primary_key=True, uuid=uuid.uuid4)
+    request_id = UUIDField(primary_key=True, default=uuid.uuid4)
 
     user = ReferenceField(User, required=True)
     clan = ReferenceField(Clan, required=True)

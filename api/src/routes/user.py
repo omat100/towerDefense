@@ -1,4 +1,5 @@
 from flask import Blueprint, request
+from datetime import datetime, timezone
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
@@ -27,6 +28,17 @@ def ask_to_join_clan():
     if(user.clan == clan): return {"status": "you are already in this clan"}, 403
     if clan.clan_member_count >= 50: return {"status": "This clan consist of 50 members"}, 403
 
+    existing_request = ClanJoinRequest.objects(user=user, clan=clan).first()
+    if existing_request:
+        if existing_request.status == "PENDING":
+            return {"status": "request already pending"}, 409
+
+        existing_request.status = "PENDING"
+        existing_request.requested_at = datetime.now(timezone.utc)
+        existing_request.reviewed_at = None
+        existing_request.reviewed_by = None
+        existing_request.save()
+        return {"status": "success", "message": "request sent successfully"}, 201
 
     try:
         clan_to_join = ClanJoinRequest(

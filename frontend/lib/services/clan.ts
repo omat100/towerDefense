@@ -17,6 +17,53 @@ export interface ClanActionResponse {
     message?: string;
 }
 
+export interface ClanSummary {
+    clan_id?: string;
+    clan_name?: string;
+    clan_member_count?: number;
+    created_at?: string | null;
+}
+
+export interface ClanSearchResponse {
+    status?: string;
+    clans?: ClanSummary[];
+}
+
+export interface ClanJoinRequestInfo {
+    request_id?: string;
+    username?: string;
+    trophies?: number;
+    requested_at?: string | null;
+}
+
+export interface ClanRequestsResponse {
+    status?: string;
+    clan_name?: string;
+    requests?: ClanJoinRequestInfo[];
+}
+
+export interface MyClanResponse {
+    status?: string;
+    clan?: ClanSummary | null;
+    role?: string;
+    members?: ClanMember[];
+}
+
+export function getMyClan(token: string) {
+    return apiRequest<MyClanResponse>("/api/clan/me", { token });
+}
+
+export function searchClans(token: string, query: string) {
+    return apiRequest<ClanSearchResponse>(
+        `/api/clan/search?q=${encodeURIComponent(query)}`,
+        { token }
+    );
+}
+
+export function getJoinRequests(token: string) {
+    return apiRequest<ClanRequestsResponse>("/api/clan/requests", { token });
+}
+
 export function getClanMembers(token: string, clanName: string) {
     return apiRequest<ClanMembersResponse>(
         `/api/clan/get-member?clan_name=${encodeURIComponent(clanName)}`,
@@ -63,7 +110,7 @@ export function removeClanMember(token: string, username: string) {
 export function changeClanRole(
     token: string,
     username: string,
-    role: "MEMBER" | "ELDER" | "COLEADER"
+    role: "MEMBER" | "ELDER" | "CO_LEADER"
 ) {
     return apiRequest<ClanActionResponse>("/api/clan/change-role", {
         method: "PATCH",

@@ -9,10 +9,14 @@ import {
     changeClanRole,
     createClan,
     getClanMembers,
+    getJoinRequests,
     removeClanMember,
     requestJoinClan,
     reviewJoinRequest,
-    type ClanMember
+    searchClans,
+    type ClanJoinRequestInfo,
+    type ClanMember,
+    type ClanSummary
 } from "@/lib/services/clan";
 
 const MANAGEMENT_ROLES = ["LEADER", "CO_LEADER", "COLEADER"];
@@ -30,41 +34,65 @@ async function fetchClanData(token: string, username: string) {
     const data = await getUser(token, username);
 
     if (!data.clan) {
-        return { profile: data, members: [] as ClanMember[], membersError: "" };
-    }
-
-    try {
-        const memberData = await getClanMembers(token, data.clan);
-        return {
-            profile: data,
-            members: memberData.members ?? [],
-            membersError: ""
-        };
-    } catch (err) {
         return {
             profile: data,
             members: [] as ClanMember[],
-            membersError:
-                err instanceof Error
-                    ? err.message
-                    : "Member roster unavailable"
+            membersError: "",
+            requests: [] as ClanJoinRequestInfo[],
+            requestsError: ""
         };
     }
+
+    let members: ClanMember[] = [];
+    let membersError = "";
+
+    try {
+        const memberData = await getClanMembers(token, data.clan);
+        members = memberData.members ?? [];
+    } catch (err) {
+        membersError =
+            err instanceof Error ? err.message : "Member roster unavailable";
+    }
+
+    let requests: ClanJoinRequestInfo[] = [];
+    let requestsError = "";
+
+    if (MANAGEMENT_ROLES.includes(data.role ?? "")) {
+        try {
+            const requestData = await getJoinRequests(token);
+            requests = requestData.requests ?? [];
+        } catch (err) {
+            requestsError =
+                err instanceof Error ? err.message : "Join requests unavailable";
+        }
+    }
+
+    return {
+        profile: data,
+        members,
+        membersError,
+        requests,
+        requestsError
+    };
 }
 
 export default function Clan() {
     const [profile, setProfile] = useState<UserProfile | null>(null);
     const [members, setMembers] = useState<ClanMember[]>([]);
     const [membersError, setMembersError] = useState("");
+    const [requests, setRequests] = useState<ClanJoinRequestInfo[]>([]);
+    const [requestsError, setRequestsError] = useState("");
     const [loading, setLoading] = useState(true);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");
     const [createName, setCreateName] = useState("");
     const [joinName, setJoinName] = useState("");
-    const [requestName, setRequestName] = useState("");
+    const [clanQuery, setClanQuery] = useState("");
+    const [clanResults, setClanResults] = useState<ClanSummary[]>([]);
+    const [searchingClans, setSearchingClans] = useState(false);
     const [manageName, setManageName] = useState("");
-    const [newRole, setNewRole] = useState<"MEMBER" | "ELDER" | "COLEADER">(
+    const [newRole, setNewRole] = useState<"MEMBER" | "ELDER" | "CO_LEADER">(
         "MEMBER"
     );
 
@@ -79,6 +107,8 @@ export default function Clan() {
             setProfile(result.profile);
             setMembers(result.members);
             setMembersError(result.membersError);
+            setRequests(result.requests);
+            setRequestsError(result.requestsError);
         } catch (err) {
             setError(
                 err instanceof Error ? err.message : "Failed to load clan"
@@ -118,6 +148,8 @@ export default function Clan() {
                     setProfile(result.profile);
                     setMembers(result.members);
                     setMembersError(result.membersError);
+                    setRequests(result.requests);
+                    setRequestsError(result.requestsError);
                 }
             } catch (err) {
                 if (active) {
@@ -204,18 +236,43 @@ export default function Clan() {
         if (done) setJoinName("");
     }
 
-    async function handleReview(status: "APPROVED" | "REJECTED") {
-        const username = requestName.trim();
+    async function handleReview(
+        username: string,
+        status: "APPROVED" | "REJECTED"
+    ) {
         if (!username) {
-            setError("Enter the username from the join request.");
+            setError("This request has no username.");
             return;
         }
 
-        const done = await performAction(
+        await performAction(
             (token) => reviewJoinRequest(token, username, status),
-            `Request ${status.toLowerCase()}.`
+            `${username}'s request was ${status.toLowerCase()}.`
         );
-        if (done) setRequestName("");
+    }
+
+    async function handleSearchClans(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+
+        const token = localStorage.getItem("token");
+        if (!token) {
+            setError("Please log in first.");
+            return;
+        }
+
+        setSearchingClans(true);
+        setError("");
+
+        try {
+            const data = await searchClans(token, clanQuery.trim());
+            setClanResults(data.clans ?? []);
+        } catch (err) {
+            setError(
+                err instanceof Error ? err.message : "Clan search failed"
+            );
+        } finally {
+            setSearchingClans(false);
+        }
     }
 
     async function handleChangeRole() {
@@ -345,11 +402,75 @@ export default function Clan() {
                                 Request to join
                             </h2>
                             <p className="td-clan-copy">
-                                Enter the exact name of an existing clan. Its
-                                leadership will review your request.
+                                Search for a clan, then send a request to the
+                                one you want to join. Its leadership will
+                                review your request.
                             </p>
 
-                            <form onSubmit={handleJoin} className="td-form">
+                            <form
+                                onSubmit={handleSearchClans}
+                                className="td-form"
+                            >
+                                <label
+                                    className="td-label"
+                                    htmlFor="clan-search"
+                                >
+                                    Search clans
+                                </label>
+                                <div className="td-inline-form">
+                                    <input
+                                        id="clan-search"
+                                        className="td-input"
+                                        type="text"
+                                        value={clanQuery}
+                                        onChange={(e) =>
+                                            setClanQuery(e.target.value)
+                                        }
+                                        placeholder="Clan name (blank lists all)"
+                                    />
+                                    <button
+                                        type="submit"
+                                        className="td-btn td-btn-primary td-btn-sm"
+                                        disabled={searchingClans}
+                                    >
+                                        {searchingClans
+                                            ? "Searching..."
+                                            : "Search"}
+                                    </button>
+                                </div>
+                            </form>
+
+                            {clanResults.length > 0 && (
+                                <ul className="td-clan-results">
+                                    {clanResults.map((result) => (
+                                        <li key={result.clan_id ?? result.clan_name}>
+                                            <button
+                                                type="button"
+                                                className="td-clan-result"
+                                                onClick={() =>
+                                                    setJoinName(
+                                                        result.clan_name ?? ""
+                                                    )
+                                                }
+                                            >
+                                                <span className="td-member-name">
+                                                    {result.clan_name}
+                                                </span>
+                                                <span className="td-member-role">
+                                                    {result.clan_member_count ??
+                                                        0}{" "}
+                                                    members
+                                                </span>
+                                            </button>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+
+                            <form
+                                onSubmit={handleJoin}
+                                className="td-form td-form-spaced"
+                            >
                                 <label
                                     className="td-label"
                                     htmlFor="join-clan"
@@ -480,52 +601,85 @@ export default function Clan() {
                                 ) : (
                                     <>
                                         {canReview && (
-                                            <form className="td-form">
-                                                <label
-                                                    className="td-label"
-                                                    htmlFor="request-name"
-                                                >
-                                                    Pending request
-                                                </label>
-                                                <input
-                                                    id="request-name"
-                                                    className="td-input"
-                                                    type="text"
-                                                    value={requestName}
-                                                    onChange={(e) =>
-                                                        setRequestName(
-                                                            e.target.value
-                                                        )
-                                                    }
-                                                    placeholder="Username"
-                                                />
-                                                <div className="td-action-row">
-                                                    <button
-                                                        type="button"
-                                                        className="td-btn td-btn-primary td-btn-sm"
-                                                        disabled={busy}
-                                                        onClick={() =>
-                                                            void handleReview(
-                                                                "APPROVED"
+                                            <div className="td-requests">
+                                                <p className="td-label">
+                                                    Pending requests
+                                                </p>
+
+                                                {requestsError ? (
+                                                    <p className="td-clan-small">
+                                                        {requestsError}
+                                                    </p>
+                                                ) : requests.length ===
+                                                  0 ? (
+                                                    <p className="td-muted">
+                                                        No pending join
+                                                        requests.
+                                                    </p>
+                                                ) : (
+                                                    <ul className="td-request-list">
+                                                        {requests.map(
+                                                            (request) => (
+                                                                <li
+                                                                    key={
+                                                                        request.request_id ??
+                                                                        request.username
+                                                                    }
+                                                                    className="td-request"
+                                                                >
+                                                                    <div className="td-member-info">
+                                                                        <p className="td-member-name">
+                                                                            {
+                                                                                request.username
+                                                                            }
+                                                                        </p>
+                                                                        <p className="td-member-role">
+                                                                            {request.trophies ??
+                                                                                0}{" "}
+                                                                            trophies
+                                                                        </p>
+                                                                    </div>
+
+                                                                    <div className="td-action-row">
+                                                                        <button
+                                                                            type="button"
+                                                                            className="td-btn td-btn-primary td-btn-sm"
+                                                                            disabled={
+                                                                                busy
+                                                                            }
+                                                                            onClick={() =>
+                                                                                void handleReview(
+                                                                                    request.username ??
+                                                                                        "",
+                                                                                    "APPROVED"
+                                                                                )
+                                                                            }
+                                                                        >
+                                                                            Approve
+                                                                        </button>
+                                                                        <button
+                                                                            type="button"
+                                                                            className="td-btn td-btn-ghost td-btn-sm"
+                                                                            disabled={
+                                                                                busy
+                                                                            }
+                                                                            onClick={() =>
+                                                                                void handleReview(
+                                                                                    request.username ??
+                                                                                        "",
+                                                                                    "REJECTED"
+                                                                                )
+                                                                            }
+                                                                        >
+                                                                            Reject
+                                                                        </button>
+                                                                    </div>
+                                                                </li>
                                                             )
-                                                        }
-                                                    >
-                                                        Approve
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        className="td-btn td-btn-ghost td-btn-sm"
-                                                        disabled={busy}
-                                                        onClick={() =>
-                                                            void handleReview(
-                                                                "REJECTED"
-                                                            )
-                                                        }
-                                                    >
-                                                        Reject
-                                                    </button>
-                                                </div>
-                                            </form>
+                                                        )}
+                                                    </ul>
+                                                )}
+                                            </div>
                                         )}
 
                                         <form className="td-form td-form-spaced">
@@ -566,7 +720,7 @@ export default function Clan() {
                                                                     .value as
                                                                     | "MEMBER"
                                                                     | "ELDER"
-                                                                    | "COLEADER"
+                                                                    | "CO_LEADER"
                                                             )
                                                         }
                                                     >
@@ -576,7 +730,7 @@ export default function Clan() {
                                                         <option value="ELDER">
                                                             Elder
                                                         </option>
-                                                        <option value="COLEADER">
+                                                        <option value="CO_LEADER">
                                                             Co-Leader
                                                         </option>
                                                     </select>
