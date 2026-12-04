@@ -91,12 +91,15 @@ def end_of_battle():
     stars = data.get("stars")
     gold_obtained = data.get("gold")
     elixir_obtained = data.get("elixir")
-    opponent = data.get("opponent")
+    _opponent = data.get("opponent")
     # stars can be zero jyada dimag mat laga
     if stars is None: return {"status": "No stars found"}, 400
     if gold_obtained is None: return {"status": "gold_obtained is not found"},400
     if elixir_obtained is None: return {"status": "elixir_obtained is not found"},400
-    if opponent is None: return {"status": "opponent is not found"}, 400
+    if _opponent is None: return {"status": "opponent is not found"}, 400
+
+    opponent = User.objects(username=_opponent).first()
+    if opponent is None: return {"status": "No oopponent is found"}, 404
 
     user.gold += gold_obtained
     user.elixir += elixir_obtained
