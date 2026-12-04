@@ -75,4 +75,32 @@ def buy_em():
     return {"status": "success", "troops":f"{troop}: {quantity}"}, 201
 
 
+### just to see if user is broke or not
+## if is can buy= false
+@train_bp.get("/buy")
+@jwt_required()
+def can_buy():
+    quantity = request.args.get("quantity")
+    troop = request.args.get("troop")
+
+    if not quantity: return {"status": "No quantity in request"}, 404
+    if not troop: return {"status": "No troop in request"}, 404
+
+    if troop not in PRICES.keys(): return {"status": f"{troop} is not a valid kind of troop"}, 403
+
+    user = User.objects(user_id=get_jwt_identity()).first()
+    if not user: return {"status": "No user"}, 404
+
+    if(
+        user.gold > PRICES[troop][0]*(quantity+1)
+        or user.elixir > PRICES[troop][1]*(quantity+1)
+    ):
+        return{
+            "status": "success",
+            "can_buy": False
+        }, 200
+    return {
+        "status": "success",
+        "can_buy": True
+    }, 200
     
