@@ -1,6 +1,7 @@
 from flask import Blueprint, request
 from ..models.user import User
 from ..models.base import Base
+from ..models.attack import Army, Troop, STARTER_TROOPS
 from flask_bcrypt import Bcrypt
 from flask_jwt_extended import create_access_token
 from ..utils.permissions import role_required
@@ -52,6 +53,14 @@ def register():
     base.save()
     user.base = base
     user.save()
+
+    Army(
+        user_id=user.user_id,
+        troops=[
+            Troop(troop_type=troop_type, count=count)
+            for troop_type, count in STARTER_TROOPS.items()
+        ],
+    ).save()
 
     return {
         "account": "added",

@@ -9,6 +9,12 @@ from mongoengine import (
 
 TROOPS = ("Soldier", "Tank", "Balloon")
 
+STARTER_TROOPS = {
+    "Soldier": 20,
+    "Tank": 10,
+    "Balloon": 5,
+}
+
 
 class Troop(EmbeddedDocument):
     troop_type = StringField(choices=TROOPS, required=True)
