@@ -295,3 +295,25 @@ def search_clans():
             for clan in clans
         ]
     }, 200
+
+@clan_bp.patch("/leave")
+@jwt_required()
+def leave_clan():
+    user = User.objects(user_id=get_jwt_identity()).first()
+    if not user.clan: return {"status": "The user has no clan"}, 404
+    if user.role == "LEADER":
+        if user.clan.clan_member_count == 1:
+            user.clan.delete()
+        else:
+            data = request.get_json()
+            _leader = data.get("leader")
+            leader = User.objects(user_id=_leader).first()
+            if not leader: return {"status": "This user doesnt exist"}, 404
+            if leader.clan != user.clan: return {"status": f"This user doesnt belong to {user.clan}"}, 400
+            leader.role = "LEADER"
+            leader.save()
+    user.clan = None
+    user.role = "PLAYER"
+    user.save()
+    return {"status": "success"}, 200
+            
