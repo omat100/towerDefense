@@ -24,7 +24,7 @@ export default function AuthGuard({
 
         if (token && pathname === "/auth") {
             setAuthorized(false);
-            router.replace("/profile");
+            router.replace("/base");
             return;
         }
 
