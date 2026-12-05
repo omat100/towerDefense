@@ -1163,7 +1163,7 @@ body {
     gap: 20px;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
     .td-base-grid {
         grid-template-columns: minmax(0, 1fr) 300px;
     }
@@ -1229,8 +1229,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 640px;
-    height: 480px;
+    min-width: 800px;
+    height: 600px;
     border-radius: 3px;
     background: #1c2619;
     color: var(--td-muted);
@@ -1918,141 +1918,5 @@ body {
     .td-request {
         flex-direction: column;
         align-items: stretch;
-    }
-}
-
-/* Compact layout for common laptop viewports (for example, 1366 × 768). */
-@media (min-width: 1024px) and (max-height: 1000px) {
-    .td-wrap {
-        padding-top: 16px;
-        padding-bottom: 24px;
-    }
-
-    .td-header {
-        gap: 10px;
-        margin-bottom: 16px;
-    }
-
-    .td-title {
-        font-size: clamp(1.8rem, 3vw, 2.6rem);
-        line-height: 1;
-    }
-
-    .td-subtitle {
-        margin-top: 7px;
-        font-size: 12px;
-    }
-
-    .td-hud {
-        gap: 6px;
-    }
-
-    .td-stat {
-        padding: 6px 14px;
-    }
-
-    .td-btn {
-        padding: 8px 13px;
-    }
-
-    .td-note {
-        margin-bottom: 12px;
-        padding: 8px 12px;
-    }
-
-    .td-card {
-        padding: 14px;
-    }
-
-    .td-card-head {
-        gap: 12px;
-    }
-
-    .td-card-icon {
-        width: 50px;
-        height: 50px;
-        font-size: 22px;
-    }
-
-    .td-card-desc {
-        margin-top: 4px;
-        font-size: 11px;
-        line-height: 1.4;
-    }
-
-    .td-panel-pad {
-        padding: 14px;
-    }
-
-    .td-panel-title {
-        margin-bottom: 10px;
-        padding-bottom: 7px;
-    }
-
-    .td-base-grid,
-    .td-profile-grid,
-    .td-clan-grid {
-        gap: 14px;
-    }
-
-    .td-board {
-        padding: 7px;
-    }
-
-    .td-toolbar {
-        gap: 8px;
-        margin-bottom: 8px;
-    }
-
-    .td-side {
-        gap: 12px;
-    }
-
-    .td-search {
-        margin-bottom: 14px;
-    }
-
-    .td-clan-banner {
-        margin-bottom: 14px;
-    }
-
-    .td-home-wrap {
-        padding-top: 22px;
-    }
-
-    .td-home-hero {
-        margin-bottom: 16px;
-        padding: 22px 26px;
-    }
-
-    .td-home-card {
-        min-height: 164px;
-        gap: 14px;
-    }
-
-    .td-battle-canvas {
-        width: auto;
-        height: min(600px, calc(100vh - 340px));
-        max-width: 100%;
-        margin-inline: auto;
-    }
-}
-
-@media (min-width: 1200px) and (max-height: 1000px) {
-    .td-home-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .td-shop-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-    }
-}
-
-@media (min-width: 1024px) {
-    .td-base-grid .td-board-scroll {
-        display: flex;
-        justify-content: center;
     }
 }
