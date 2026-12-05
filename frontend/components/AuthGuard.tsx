@@ -5,6 +5,8 @@ import { useRouter, usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import { clearSession, getTokenExpiry } from "@/lib/session";
 
+const PUBLIC_PATHS = new Set(["/", "/how-to-play", "/about"]);
+
 export default function AuthGuard({
     children
 }: {
@@ -12,7 +14,8 @@ export default function AuthGuard({
 }) {
     const router = useRouter();
     const pathname = usePathname();
-    const [authorized, setAuthorized] = useState(false);
+    const isPublic = pathname === "/auth" || PUBLIC_PATHS.has(pathname);
+    const [authorized, setAuthorized] = useState(isPublic);
 
     useEffect(() => {
         const token = localStorage.getItem("token");
@@ -35,14 +38,14 @@ export default function AuthGuard({
             return;
         }
 
-        if (!token && pathname !== "/auth") {
-            setAuthorized(false);
-            router.replace("/auth");
+        if (PUBLIC_PATHS.has(pathname)) {
+            setAuthorized(true);
             return;
         }
 
         if (!token) {
-            setAuthorized(true);
+            setAuthorized(false);
+            router.replace("/auth");
             return;
         }
 

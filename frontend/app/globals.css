@@ -1927,3 +1927,168 @@ body {
         align-items: stretch;
     }
 }
+
+/* ==========================================================================
+   PUBLIC SEO PAGES — landing, guide, about
+   ========================================================================== */
+
+.td-landing-section {
+    margin-top: 28px;
+}
+
+.td-landing-title {
+    margin: 0 0 16px;
+    color: var(--td-text);
+    font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.td-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.td-step {
+    padding: 16px;
+    border: 1px solid var(--td-line);
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.24);
+}
+
+.td-step-number {
+    color: var(--td-green-bright);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+}
+
+.td-step-title {
+    margin-top: 8px;
+    color: var(--td-text);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.td-step-text {
+    margin-top: 6px;
+    color: var(--td-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.td-landing-more {
+    margin-top: 18px;
+}
+
+.td-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+}
+
+.td-faq-item {
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(148, 163, 120, 0.14);
+}
+
+.td-faq-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.td-faq-q {
+    color: var(--td-text);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.td-faq-a {
+    margin-top: 6px;
+    color: var(--td-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.td-prose {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.td-prose p,
+.td-prose li {
+    color: var(--td-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.td-prose ul,
+.td-prose ol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 20px;
+}
+
+.td-prose strong {
+    color: var(--td-text);
+}
+
+.td-prose a {
+    color: var(--td-green-bright);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.td-prose-lead {
+    margin-bottom: 16px;
+    color: var(--td-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.td-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-top: 32px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(148, 163, 120, 0.18);
+    color: var(--td-muted);
+    font-size: 12px;
+}
+
+.td-footer a {
+    color: var(--td-green-bright);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .td-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639px) {
+    .td-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .td-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

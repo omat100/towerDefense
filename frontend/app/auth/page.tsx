@@ -56,7 +56,7 @@ export default function Auth() {
                     <div className="auth-image">
                         <Image
                             src="/static/Register.jpg"
-                            alt="WarFront"
+                            alt="Tower Defense battlefield artwork"
                             fill
                             sizes="50vw"
                             quality={100}
@@ -186,7 +186,7 @@ export default function Auth() {
                     <div className="auth-image">
                         <Image
                             src="/static/WarFront.jpg"
-                            alt="WarFront"
+                            alt="Tower Defense commander artwork"
                             fill
                             sizes="50vw"
                             quality={100}
