@@ -360,6 +360,13 @@ body {
     margin-top: 20px;
 }
 
+.td-search-profile-id {
+    margin-top: 4px;
+    color: var(--td-muted);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
 @media (max-width: 639px) {
     .td-training-quantity {
         width: 100%;

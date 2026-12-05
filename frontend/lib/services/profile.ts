@@ -12,6 +12,7 @@ export interface SearchUser {
     username: string;
     trophies: number;
     clan: string | null;
+    user_id?: string;
 }
 
 export function getUser(token: string, username: string) {
