@@ -15,7 +15,7 @@ user_bp = Blueprint("user", __name__, url_prefix="/api/user")
 @jwt_required()
 def ask_to_join_clan():
     user_id = get_jwt_identity()
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
 
     user = User.objects(user_id=user_id).first()
     if not user: return {"status": "no such user exists"}, 404

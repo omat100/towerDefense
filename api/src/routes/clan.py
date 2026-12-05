@@ -305,7 +305,7 @@ def leave_clan():
         if user.clan.clan_member_count == 1:
             user.clan.delete()
         else:
-            data = request.get_json()
+            data = request.get_json(silent=True) or {}
             _leader = data.get("leader")
             leader = User.objects(user_id=_leader).first()
             if not leader: return {"status": "This user doesnt exist"}, 404
