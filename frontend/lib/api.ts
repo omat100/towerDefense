@@ -1,3 +1,5 @@
+import { clearSession, redirectToLogin } from "./session";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 type ApiOptions = {
@@ -31,6 +33,16 @@ export async function apiRequest<T = unknown>(
     const data = await response.json().catch(() => null);
 
     if (!response.ok) {
+        const jwtError =
+            response.status === 422 &&
+            /token|jwt|authorization|signature/i.test(
+                String(data?.msg ?? data?.message ?? "")
+            );
+
+        if (token && (response.status === 401 || jwtError)) {
+            if (clearSession(token)) redirectToLogin();
+        }
+
         throw new Error(
             data?.account || data?.message || data?.status || `Request failed: ${response.status}`
         );

@@ -19,9 +19,9 @@ import {
     type BuildingType
 } from "@/lib/buildings";
 
-const GRID = 32;
-const WIDTH = 640;
-const HEIGHT = 480;
+const GRID = 40;
+const WIDTH = 800;
+const HEIGHT = 600;
 
 export default function UserBase() {
     const [base, setBase] = useState<Base | null>(null);
