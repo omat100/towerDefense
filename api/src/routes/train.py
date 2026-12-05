@@ -2,6 +2,7 @@ from flask import Blueprint, request
 
 from ..models.attack import Army, Troop, STARTER_TROOPS
 from ..models.user import User
+from ..utils.resources import accrue_resources
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
@@ -26,11 +27,8 @@ def get_troops():
     if not army:
         army = Army(
             user_id=user.user_id,
-            troops=[
-            Troop(troop_type=troop, count=count)
-            for troop, count in STARTER_TROOPS.items()
-        ])
-        army.save()
+            troops=[Troop(troop_type=troop, count=count) for troop, count in STARTER_TROOPS.items()]
+        ).save()
     return {
         "status": "success",
         "troops":{
@@ -43,7 +41,7 @@ def get_troops():
 @train_bp.patch("/buy")
 @jwt_required()
 def buy_em():
-    user = User(user_id=get_jwt_identity()).first()
+    user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No user found"}, 404
 
     data = request.get_json(silent=True) or {}
@@ -51,13 +49,18 @@ def buy_em():
     quantity = data.get("quantity")
     troop = data.get("troop")
 
-    if not quantity: return {"status": "No quantity in request"}, 403
+    if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity < 1:
+        return {"status": "Quantity must be a positive whole number"}, 400
     if not troop: return {"status": "No troop in request"}, 403
 
     if troop not in PRICES.keys(): return {"status": f"{troop} is not a valid type of troop"}, 403
 
+    accrue_resources(user)
     army = Army.objects(user_id=user.user_id).first()
     if not army: return {"status": "No army found"}, 403
+
+    army_troop = next((item for item in army.troops if item.troop_type == troop), None)
+    if not army_troop: return {"status": "Troop type not found in army"}, 400
 
     if user.gold < PRICES[troop][0]*quantity or user.elixir < PRICES[troop][1]*quantity:
         return {"status": "Not enough funds"}, 403
@@ -67,12 +70,15 @@ def buy_em():
 
     user.save()
 
-    for _troop in army.troops:
-        if(troop == _troop.troop_type):
-            _troop.count += quantity
-            break;
+    army_troop.count += quantity
     army.save()
-    return {"status": "success", "troops":f"{troop}: {quantity}"}, 201
+    return {
+        "status": "success",
+        "troops": f"{troop}: {quantity}",
+        "gold": user.gold,
+        "elixir": user.elixir,
+        "count": army_troop.count
+    }, 201
 
 
 ### just to see if user is broke or not
@@ -103,4 +109,3 @@ def can_buy():
         "status": "success",
         "can_buy": True
     }, 200
-    

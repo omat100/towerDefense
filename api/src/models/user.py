@@ -10,7 +10,7 @@ ROLES = ("LEADER", "COLEADER", "ELDER", "MEMBER", "PLAYER")
 # COLEADER = add member and can kick out elder and member (must be always included in war)
 # ELDER = can kick out member
 # MEMBER = a player with no rights
-# PLAYER = a player without a clan
+# PLAYER = a player without a clan 
 
 class User(Document):
     meta = {"collection": "users"}

@@ -11,7 +11,7 @@ import {
     type Building,
     type Base
 } from "@/lib/services/base";
-import { buyItem } from "@/lib/services/shop";
+import { buyItem, getShopItems } from "@/lib/services/shop";
 import {
     BUILDING_TYPES,
     getBuildingMeta,
@@ -31,6 +31,7 @@ export default function UserBase() {
     const [error, setError] = useState("");
     const [busy, setBusy] = useState(false);
     const [loading, setLoading] = useState(true);
+    const [upgradePrices, setUpgradePrices] = useState<Record<string, { gold: number; elixir: number }>>({});
 
     useEffect(() => {
         let active = true;
@@ -43,6 +44,12 @@ export default function UserBase() {
                 const data = await getSelfBase(token);
 
                 if (active) setBase(data);
+                try {
+                    const shop = await getShopItems(token);
+                    if (active) setUpgradePrices(Object.fromEntries(shop.items.map((item) => [item.item, { gold: item.gold, elixir: item.elixir }])));
+                } catch {
+                    // Base controls remain available if the optional cost lookup fails.
+                }
             } catch (err) {
                 if (active) {
                     setError(
@@ -173,6 +180,12 @@ export default function UserBase() {
     const selectedMeta = selectedBuilding
         ? getBuildingMeta(selectedBuilding.building_type)
         : null;
+    const selectedPrice = selectedBuilding ? upgradePrices[selectedBuilding.building_type] : undefined;
+    const upgradeGold = selectedPrice && selectedBuilding ? selectedPrice.gold * (selectedBuilding.building_level + 1) : undefined;
+    const upgradeElixir = selectedPrice && selectedBuilding ? selectedPrice.elixir * (selectedBuilding.building_level + 1) : undefined;
+    const upgradeMaxed = (selectedBuilding?.building_level ?? 0) >= 5;
+    const canAffordUpgrade = upgradeGold !== undefined && upgradeElixir !== undefined &&
+        (base?.gold ?? 0) >= upgradeGold && (base?.elixir ?? 0) >= upgradeElixir;
 
     const buildingCount = base?.buildings.length ?? 0;
     const wallCount =
@@ -513,14 +526,21 @@ export default function UserBase() {
                                         </p>
                                     )}
 
+                                    {selectedPrice && !upgradeMaxed && (
+                                        <div className="td-costs td-upgrade-costs">
+                                            <span className="td-cost td-cost-gold">Upgrade gold <b>{upgradeGold}</b></span>
+                                            <span className="td-cost td-cost-elixir">Upgrade elixir <b>{upgradeElixir}</b></span>
+                                        </div>
+                                    )}
+
                                     <div className="td-detail-actions">
                                         <button
                                             type="button"
-                                            disabled={busy}
+                                            disabled={busy || upgradeMaxed || !canAffordUpgrade || !selectedPrice}
                                             onClick={handleUpgrade}
                                             className="td-btn td-btn-primary td-btn-sm"
                                         >
-                                            Upgrade
+                                            {upgradeMaxed ? "Max level" : !selectedPrice ? "Unavailable" : !canAffordUpgrade ? "Not enough resources" : "Upgrade"}
                                         </button>
                                         <button
                                             type="button"

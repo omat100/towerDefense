@@ -8,9 +8,22 @@ export interface UserProfile {
     trophies?: number;
 }
 
+export interface SearchUser {
+    username: string;
+    trophies: number;
+    clan: string | null;
+}
+
 export function getUser(token: string, username: string) {
     return apiRequest<UserProfile>(
         `/api/user/user?username=${encodeURIComponent(username)}`,
+        { token }
+    );
+}
+
+export function searchUsers(token: string, username: string) {
+    return apiRequest<{ status: string; users: SearchUser[] }>(
+        `/api/user/search?username=${encodeURIComponent(username)}`,
         { token }
     );
 }
