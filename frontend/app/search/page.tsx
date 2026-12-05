@@ -34,7 +34,7 @@ export default function SearchPage() {
 
     return <main className="td-page"><div className="td-wrap">
         <header className="td-header"><div className="td-header-main">
-            <p className="td-kicker">{"// Commander Directory"}</p>
+            <p className="td-kicker">{" Commander Directory"}</p>
             <h1 className="td-title">Find Players</h1>
             <p className="td-subtitle">Search commanders by username and check their clan and trophy count.</p>
         </div></header>

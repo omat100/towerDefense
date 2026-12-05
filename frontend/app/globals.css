@@ -379,7 +379,7 @@ body {
     border: 1px solid var(--td-line-strong);
     background:
         radial-gradient(ellipse at 90% 0%, rgba(127, 191, 106, 0.16), transparent 46%),
-        linear-gradient(145deg, rgba(25, 34, 23, 0.92), rgba(8, 12, 8, 0.92));
+        linear-gradient(145deg, rgba(25, 34, 23, 0.7), rgba(8, 12, 8, 0.74));
     box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
 }
 
@@ -425,9 +425,21 @@ body {
     gap: 24px;
 }
 
+.td-home-grid .td-home-card {
+    background: linear-gradient(
+        160deg,
+        rgba(34, 42, 30, 0.68),
+        rgba(11, 14, 10, 0.74)
+    );
+}
+
 .td-home-icon {
     border-color: rgba(127, 191, 106, 0.42);
-    background: linear-gradient(145deg, #34462d, #11180f);
+    background: linear-gradient(
+        145deg,
+        rgba(52, 70, 45, 0.7),
+        rgba(17, 24, 15, 0.72)
+    );
     color: var(--td-green-bright);
 }
 
