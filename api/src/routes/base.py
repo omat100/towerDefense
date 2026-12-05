@@ -1,6 +1,7 @@
 from flask import Blueprint, request
 from ..models.base import Base, Building, Position
 from ..models.user import User
+from ..models.shop_item import BUILDINGS, ShopItem
 from ..utils.resources import accrue_resources, resource_capacity, resource_rates
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
@@ -130,8 +131,25 @@ def upgrade_block():
     building = base.buildings.filter(b_id=b_id).first()
     if not building: return {"status": "No building found"}, 404
 
+    gold = user.gold
+    elixir = user.elixir
+
+    if building.b_type not in BUILDINGS: return {"status": f"{building.b_type} is not a valid b_type"}, 403
+    item = ShopItem.objects(building_type=building.b_type).first()
+
+    if(
+        item.gold_cost * (building.level + 1) > gold
+        or item.elixir_cost * (building.level + 1) > elixir
+    ):
+        return {"status": "Not enought resources to upgrade"}, 403
+
+    if building.level >= 5:
+        return {"status": "building level is already max"}, 403
     try:
+        user.gold -= item.gold_cost * (building.level + 1)
+        user.elixir -= item.elixir_cost * (building.level + 1)
         building.level +=1
+        user.save()
         base.save()
         return {"status": "success"}, 200
     except Exception as e:
