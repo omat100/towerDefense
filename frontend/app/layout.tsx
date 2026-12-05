@@ -41,6 +41,9 @@ export const metadata: Metadata = {
     creator: creators.join(" & "),
     publisher: siteName,
     category: "games",
+    verification: {
+        google: "googleb8967ff8df1d4031.html",
+    },
     openGraph: {
         type: "website",
         locale: "en_US",
