@@ -29,6 +29,13 @@ def resource_capacity(base):
     return gold, elixir
 
 
+def add_resources(user, gold=0, elixir=0):
+    """Credit resources without ever exceeding storage capacity."""
+    gold_capacity, elixir_capacity = resource_capacity(user.base)
+    user.gold = min(gold_capacity, (user.gold or 0) + gold)
+    user.elixir = min(elixir_capacity, (user.elixir or 0) + elixir)
+
+
 def accrue_resources(user):
     if not user:
         return
@@ -41,19 +48,23 @@ def accrue_resources(user):
         user.save()
         return
 
-    minutes = int((now - last).total_seconds() // 60)
-    if minutes <= 0:
-        return
-
-    gold_rate, elixir_rate = resource_rates(user.base)
     gold_capacity, elixir_capacity = resource_capacity(user.base)
 
-    gold = user.gold or 0
-    elixir = user.elixir or 0
-    if gold < gold_capacity:
-        user.gold = min(gold_capacity, gold + gold_rate * minutes)
-    if elixir < elixir_capacity:
-        user.elixir = min(elixir_capacity, elixir + elixir_rate * minutes)
+    # Clamp existing overflow (e.g. loot credited before capacity was enforced).
+    gold = min(user.gold or 0, gold_capacity)
+    elixir = min(user.elixir or 0, elixir_capacity)
 
-    user.last_resource_update = last + timedelta(minutes=minutes)
+    minutes = int((now - last).total_seconds() // 60)
+    if minutes > 0:
+        gold_rate, elixir_rate = resource_rates(user.base)
+
+        if gold < gold_capacity:
+            gold = min(gold_capacity, gold + gold_rate * minutes)
+        if elixir < elixir_capacity:
+            elixir = min(elixir_capacity, elixir + elixir_rate * minutes)
+
+        user.last_resource_update = last + timedelta(minutes=minutes)
+
+    user.gold = gold
+    user.elixir = elixir
     user.save()

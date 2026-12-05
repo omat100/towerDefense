@@ -3,7 +3,7 @@ from flask import Blueprint, request
 from ..models.user import User
 from ..models.shop_item import ShopItem
 from ..models.base import Building, Position
-from ..utils.resources import accrue_resources
+from ..utils.resources import accrue_resources, add_resources
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
 shop_bp = Blueprint("shop", __name__, url_prefix="/api/shop")
@@ -111,8 +111,11 @@ def buy_item():
         user.base.save()
     except Exception as e:
         # Refund if the building could not be added.
-        user.gold += shop_item.gold_cost
-        user.elixir += shop_item.elixir_cost
+        add_resources(
+            user,
+            gold=shop_item.gold_cost,
+            elixir=shop_item.elixir_cost,
+        )
         user.save()
         return {"status": f"{str(e)}"}, 403
 

@@ -7,7 +7,7 @@ from mongoengine.errors import NotUniqueError
 from ..models.user import User
 from ..models.attack import Army, Troop, TROOPS, STARTER_TROOPS
 from .. models.base import Base
-from ..utils.resources import accrue_resources
+from ..utils.resources import accrue_resources, add_resources
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
@@ -190,8 +190,13 @@ def end_of_battle():
     gold_obtained = min(gold_obtained, _calculate(opponent.gold or 0))
     elixir_obtained = min(elixir_obtained, _calculate(opponent.elixir or 0))
 
-    user.gold += gold_obtained
-    user.elixir += elixir_obtained
+    gold_before = user.gold or 0
+    elixir_before = user.elixir or 0
+    add_resources(user, gold=gold_obtained, elixir=elixir_obtained)
+    # Only count what actually fit in storage.
+    gold_obtained = (user.gold or 0) - gold_before
+    elixir_obtained = (user.elixir or 0) - elixir_before
+
     opponent.gold = max(0, opponent.gold - gold_obtained)
     opponent.elixir = max(0, opponent.elixir - elixir_obtained)
 
