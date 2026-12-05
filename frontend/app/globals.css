@@ -1163,7 +1163,7 @@ body {
     gap: 20px;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
     .td-base-grid {
         grid-template-columns: minmax(0, 1fr) 300px;
     }
@@ -1229,8 +1229,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 800px;
-    height: 600px;
+    min-width: 640px;
+    height: 480px;
     border-radius: 3px;
     background: #1c2619;
     color: var(--td-muted);
@@ -1922,7 +1922,7 @@ body {
 }
 
 /* Compact layout for common laptop viewports (for example, 1366 × 768). */
-@media (min-width: 1200px) and (max-height: 850px) {
+@media (min-width: 1024px) and (max-height: 1000px) {
     .td-wrap {
         padding-top: 16px;
         padding-bottom: 24px;
@@ -2025,25 +2025,34 @@ body {
         padding: 22px 26px;
     }
 
-    .td-home-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 12px;
-    }
-
     .td-home-card {
         min-height: 164px;
         gap: 14px;
+    }
+
+    .td-battle-canvas {
+        width: auto;
+        height: min(600px, calc(100vh - 340px));
+        max-width: 100%;
+        margin-inline: auto;
+    }
+}
+
+@media (min-width: 1200px) and (max-height: 1000px) {
+    .td-home-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .td-shop-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
     }
+}
 
-    .td-battle-canvas {
-        width: auto;
-        height: min(600px, calc(100vh - 310px));
-        max-width: 100%;
-        margin-inline: auto;
+@media (min-width: 1024px) {
+    .td-base-grid .td-board-scroll {
+        display: flex;
+        justify-content: center;
     }
 }
