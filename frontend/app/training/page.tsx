@@ -66,7 +66,7 @@ export default function TrainingPage() {
             <div className="td-wrap">
                 <header className="td-header">
                     <div className="td-header-main">
-                        <p className="td-kicker">{"// Garrison Operations"}</p>
+                        <p className="td-kicker">{" Garrison Operations"}</p>
                         <h1 className="td-title">Training Camp</h1>
                         <p className="td-subtitle">Spend resources to reinforce your attack roster.</p>
                     </div>
