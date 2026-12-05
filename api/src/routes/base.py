@@ -94,7 +94,7 @@ def get_info():
     if not user: return {"status": "No user found"}, 404
     if not user.base: return {"status": "No base found"}, 404
 
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     b_id = data.get("building_id")
     if not b_id: return {"status": "No building id"}, 400
     building = user.base.buildings.filter(b_id=b_id).first()
@@ -120,7 +120,7 @@ def upgrade_block():
     user = User.objects(user_id=get_jwt_identity()).first()
     if not user: return {"status": "No User found"}, 404
 
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     b_id = data.get("building_id")
     if not b_id: return {"status": "No building id"}, 400
 
@@ -216,7 +216,7 @@ def change_position():
 #
 #     if not user.base: return {"status": "User has no base"}, 404
 #
-#     data = request.get_json()
+#     data = request.get_json(silent=True) or {}
 #
 #     block = data.get("block")
 #     positionx = data.get("x")
