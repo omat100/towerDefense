@@ -159,3 +159,7 @@ Check the [GitHub Releases page](https://github.com/omat100/towerDefense/release
 
 - [Om Thakur](https://github.com/omat100)
 - [Trinav Sircar](https://github.com/TrinavS)
+
+## License
+
+Copyright 2026 Om Thakur and Trinav Sircar. This project is licensed under the Apache License 2.0; see [LICENSE](LICENSE) for the full terms.
