@@ -1,5 +1,6 @@
 from flask import Blueprint, request
 from datetime import datetime, timezone
+import uuid
 
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
@@ -53,9 +54,18 @@ def ask_to_join_clan():
 @user_bp.get("/user")
 @jwt_required()
 def get_profile():
-    username= request.args.get("username")
+    username = (request.args.get("username") or "").strip()
+    user_id = (request.args.get("user_id") or "").strip()
 
-    user = User.objects(username=username).first()
+    if user_id:
+        try:
+            user = User.objects(user_id=uuid.UUID(user_id)).first()
+        except ValueError:
+            return {"status": "invalid profile id"}, 400
+    elif username:
+        user = User.objects(username=username).first()
+    else:
+        return {"status": "username or profile id is required"}, 400
 
     if not user: return {"status": "no such user found"}, 404
     return {

@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
-import { getUser, type UserProfile } from "@/lib/services/profile";
+import { getUser, getUserById, type UserProfile } from "@/lib/services/profile";
+
+const PROFILE_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function initials(username?: string) {
     return username ? username.slice(0, 2).toUpperCase() : "?";
@@ -84,9 +86,9 @@ export default function Profile() {
             return;
         }
 
-        const username = query.trim();
-        if (!username) {
-            setError("Enter a username to search.");
+        const searchTerm = query.trim();
+        if (!searchTerm) {
+            setError("Enter a username or profile ID to search.");
             return;
         }
 
@@ -94,10 +96,13 @@ export default function Profile() {
         setError("");
 
         try {
-            const data = await getUser(token, username);
+            const data = PROFILE_ID_PATTERN.test(searchTerm)
+                ? await getUserById(token, searchTerm)
+                : await getUser(token, searchTerm);
             setProfile(data);
             setIsOwn(
-                username.toLowerCase() === ownUsername.toLowerCase()
+                (!!ownProfile?.user_id && data.user_id === ownProfile.user_id) ||
+                (!!data.username && data.username.toLowerCase() === ownUsername.toLowerCase())
             );
         } catch (err) {
             setError(
@@ -146,9 +151,9 @@ export default function Profile() {
                         type="text"
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
-                        placeholder="Search by exact username"
+                        placeholder="Search by username or profile ID"
                         className="td-input"
-                        aria-label="Search by username"
+                        aria-label="Search by username or profile ID"
                     />
                     <button
                         type="submit"

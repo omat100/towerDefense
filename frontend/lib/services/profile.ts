@@ -21,6 +21,13 @@ export function getUser(token: string, username: string) {
     );
 }
 
+export function getUserById(token: string, userId: string) {
+    return apiRequest<UserProfile>(
+        `/api/user/user?user_id=${encodeURIComponent(userId)}`,
+        { token }
+    );
+}
+
 export function searchUsers(token: string, username: string) {
     return apiRequest<{ status: string; users: SearchUser[] }>(
         `/api/user/search?username=${encodeURIComponent(username)}`,
