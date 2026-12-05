@@ -1,91 +1,161 @@
-## Tower Defense
-![Tower Defense Screenshot](image.png)
+# Tower Defense
 
-### Overview
-Till now what i have built may be called a clash of clans simulator rather than a game. Yes i am working on the input output and finding ways to get the sprites ready, get defenses and troops ready. The plan was to basically make a attack and defense game. Where sides can attack and defend each other.
+![Tower Defense screenshot](image.png)
 
-### How it works
-1. We have a group of attacking blocks and a group of defending blocks.
-2. The attacking blocks will try attacking the defense blocks closest to it, and so will the defending block will try to stop them.
-3. We also have spells which will damage particular regions close to where it was deployed.
-4. We have i may say a half working not so good scene builder.
+This repository contains **two versions** of Tower Defense. They are separate ways to play and develop the project:
 
-### Tech Stack
-I am currently using:
-- C++
-- SFML 2.6
-- IMGUI
+| Version | Description |
+| --- | --- |
+| **SFML desktop** | A native C++ game, with an optional ImGui scene editor. |
+| **Web** | A browser game with accounts and online game features. |
 
-We build it using CMAKE.
+The native version starts in the SFML game window. The web version runs in a browser and uses the API and WebAssembly files under `frontend/public/wasm`. Instructions for each version are below.
 
-### Future Plans
-1. This game will have to versions first will be completely offline and second will be online.
-2. online for multiplayer experience and offline (SFML one) for good control experience
-3. Add sprites
-4. Make this a working game. with an efficient defense and attack system.
-5. Currently we are searching for blocks linearly, which is bad performance wise, i need to make this spatial.
+## Tech stack
 
-### CODE
-I think the code is very well written and quite understandable but still i will explain the major parts.
+- **SFML desktop:** C++17, SFML 2.6, ImGui-SFML, and CMake.
+- **Web client and API:** Next.js, React, TypeScript, Flask, and MongoDB.
+- **Browser battle engine:** C++ compiled to WebAssembly with Emscripten.
 
-Some Implementations have changed as work is still going on but the basic idea is the same.
+## SFML desktop version
 
-![project structure](image-1.png)
+### Requirements
 
-All these folders contain their namespaces, for example attack consists of attack namespace.
+- CMake 3.16 or newer
+- A C++17 compiler
+- SFML 2.6 with the graphics, window, and system components
+- ImGui and ImGui-SFML source directories at `third-party/imgui` and `third-party/imgui-sfml`
 
-#### attack and defense
-The most important file here or class here is Block and everything inherits either from:
-```cpp
-attack::Block
-// or
-defense::Block
-```
-Here two functions are virtual namely attack and healthLost(only for defense).
-They are virtual because we have Walls and Spells. Walls dont attack and Spells dont take damage and their attacking style is much different from all others.
+The current checkout does not include the `third-party` directories, so provide those dependencies before configuring CMake.
 
-#### systems
-This is another important namespace this has many functions which can be used by all other classes such as 
-```cpp
-types::Pos directionVector(types::Pos start, types::Pos end);
-float distance(types::Pos start, types::Pos end);
+### Build and run
+
+From the repository root:
+
+```sh
+cmake -S . -B build
+cmake --build build
 ```
 
-there are numerous functions. The Main part of this is it gives Blocks intelligence and combat and they can be called like:
+Run the generated `TowerDefense` executable. Add `--editor` to open the scene editor instead:
 
-```cpp
-target = systems::findClosestAttack(this);
-systems::combatDefense(target, this);
+```sh
+./build/TowerDefense
+./build/TowerDefense --editor
 ```
 
-#### SFML
-This contains all SFML abstractions. This is the main reason SFML code is not appearing everywhere.
+On Windows, the executable location depends on the CMake generator. For a Visual Studio generator, it is commonly under `build/Debug/` or `build/Release/`.
 
-#### Types
-This is another important namespace. This not only contains the vector of all attack and defense Blocks but also contains the Levels enum and Pos (Position) struct. For simplicity purposes the vectors have been kept extern which gets messy when i would make it multiplayer and i am finding a solution for this.
+## Web version
 
-#### base
-This contains my worst nightmare which is imgui. The scene builder stores all the data in 2 structs.
+The web version has three parts:
 
-```cpp
-namespace sceneBuilder{
-    struct Placement {
-        std::unique_ptr<defense::Block> type;
-        types::Pos positon;
-    };
+- `frontend/` is the Next.js browser application.
+- `api/` is the Flask API used for accounts and online game data.
+- `frontend/public/wasm/` contains the C++ game engine compiled to WebAssembly for browser battles.
 
-    struct SceneData {
-        std::string userName;
-        std::vector<Placement *> defenses;
-    };
-}
+The checked-in WebAssembly files are ready to use; rebuilding them is optional.
+
+### Requirements
+
+- Python and pip
+- Node.js and npm
+- A MongoDB database
+
+### Configure the API
+
+From the repository root, create a `.env` file with your MongoDB connection string and a secret key for signing login tokens:
+
+```dotenv
+DB_URI=mongodb://127.0.0.1:27017
+JWT_SECRET_KEY=replace-with-a-long-random-secret
 ```
 
-i know that this folder code is not well written but hopefully this would not be needed which i switch to my own engine or something like pure SFML, well this does its job but the problem here is that it doesn't look like it was built for a game.
+Install the Python requirements and start the API:
 
-#### Release
-You may try out the game as i have created a pre release so far :)
+```sh
+python -m venv .venv
+```
 
-Author:
+Activate the virtual environment:
 
-[Om Thakur](https://github.com/omat100)
+```sh
+# macOS / Linux
+source .venv/bin/activate
+
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+```
+
+Then install the requirements and start the API:
+
+```sh
+pip install -r requirements.txt
+python -m api
+```
+
+The API listens on port `6050`.
+
+For local browser development, allow `http://localhost:3000` in the API's CORS configuration in `api/__main__.py`. The current configuration allows the deployed web origin.
+
+### Start the web application
+
+In `frontend/`, create `.env.local`:
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://localhost:6050
+```
+
+Then install dependencies and start the development server:
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Rebuild the WebAssembly game engine (optional)
+
+If you have the Emscripten SDK installed, build the browser target from the repository root:
+
+```sh
+emcmake cmake -S . -B build-web
+cmake --build build-web
+```
+
+The web client loads `TowerDefenseWeb.js` and `TowerDefenseWeb.wasm` from `frontend/public/wasm/`. Copy the newly generated files there after building.
+
+## Repository layout
+
+```text
+api/                 Flask API for the web version
+frontend/            Next.js web client
+frontend/public/wasm/ WebAssembly game engine used by browser battles
+src/                 Shared C++ game code and SFML desktop application
+CMakeLists.txt       Native SFML and Emscripten build targets
+```
+
+## Code architecture
+
+The C++ game model under `src/` contains the attacking and defending units, positions, movement, targeting, and combat logic.
+
+- `src/attack/` and `src/defense/` define the units and their combat behavior.
+- `src/sytems/` contains shared targeting, movement, combat, and vector helpers. The directory name is spelled `sytems` in the source tree.
+- `src/types/` defines shared game data such as positions and levels.
+- `src/SFML/` contains the native window, rendering, and input code. The optional ImGui scene editor is under `src/base/`.
+- `src/bindings.cpp` exposes the C++ game world to JavaScript for the WebAssembly build.
+
+The web client and Flask API are separate from the native SFML application. Browser battles run the C++ game engine through WebAssembly; the API handles web accounts and online game data.
+
+![Project structure](image-1.png)
+
+## Releases
+
+Check the [GitHub Releases page](https://github.com/omat100/towerDefense/releases) for packaged builds. If a build for your platform is not published there, use the instructions above to build the SFML or web version from source.
+
+## Authors
+
+- [Om Thakur](https://github.com/omat100)
+- [Trinav Sircar](https://github.com/TrinavS)
