@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { login, register } from "@/lib/services/auth";
@@ -7,10 +7,17 @@ import { login, register } from "@/lib/services/auth";
 export default function Auth() {
     const [error, setError] = useState("");
     const [showRegister, setShowRegister] = useState(false);
+    const [isLoggingIn, setIsLoggingIn] = useState(false);
+    const loginPendingRef = useRef(false);
     const router = useRouter()
 
     async function handleLogin(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
+        if (loginPendingRef.current) return;
+
+        loginPendingRef.current = true;
+        setIsLoggingIn(true);
+        setError("");
 
         const formData = new FormData(e.currentTarget);
 
@@ -26,6 +33,9 @@ export default function Auth() {
             router.replace("/base")
         } catch (err) {
             setError(err instanceof Error ? err.message : "Login failed");
+        } finally {
+            loginPendingRef.current = false;
+            setIsLoggingIn(false);
         }
     }
     
@@ -94,8 +104,21 @@ export default function Auth() {
                                 />
                             </div>
 
-                            <button type="submit" className="login-button">
-                                Enter the Battlefield
+                            <button
+                                type="submit"
+                                className="login-button"
+                                disabled={isLoggingIn}
+                                aria-busy={isLoggingIn}
+                            >
+                                {isLoggingIn && (
+                                    <span
+                                        className="login-spinner"
+                                        aria-hidden="true"
+                                    />
+                                )}
+                                {isLoggingIn
+                                    ? "Logging in..."
+                                    : "Enter the Battlefield"}
                             </button>
 
                             <p className="register-link">
