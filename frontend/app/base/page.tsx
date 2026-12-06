@@ -559,20 +559,43 @@ export default function UserBase() {
                             )}
                         </section>
 
-                        <section className="td-panel td-panel-pad">
-                            <h2 className="td-panel-title">How to play</h2>
-                            <ol className="td-steps">
+                        <section className="td-panel td-panel-pad base-guide">
+                            <div className="base-guide-heading">
+                                <div>
+                                    <p className="base-guide-kicker">Quick guide</p>
+                                    <h2 id="base-guide-title">Make this base yours</h2>
+                                </div>
+                                <span className="base-guide-mark" aria-hidden="true">?</span>
+                            </div>
+                            <p className="base-guide-intro">
+                                Build, arrange, and upgrade your defenses right here.
+                            </p>
+                            <ol className="base-guide-steps" aria-labelledby="base-guide-title">
                                 <li>
-                                    Buy new buildings from the Shop or with
-                                    the Add building button.
+                                    <span className="base-guide-number">01</span>
+                                    <div>
+                                        <h3>Place a building</h3>
+                                        <p>Choose a type, select <b>Add building</b>, then click an empty grid cell.</p>
+                                    </div>
                                 </li>
                                 <li>
-                                    A purchased building appears in the cell
-                                    you choose.
+                                    <span className="base-guide-number">02</span>
+                                    <div>
+                                        <h3>Arrange your layout</h3>
+                                        <p>Drag a building to move it. It snaps to the grid when you release it.</p>
+                                    </div>
                                 </li>
-                                <li>Drag a building to move it.</li>
-                                <li>Select a building to upgrade it.</li>
+                                <li>
+                                    <span className="base-guide-number">03</span>
+                                    <div>
+                                        <h3>Upgrade your defenses</h3>
+                                        <p>Select a building to see its level and upgrade cost, then choose <b>Upgrade</b>.</p>
+                                    </div>
+                                </li>
                             </ol>
+                            <Link href="/shop" className="base-guide-shop">
+                                Need more buildings? Visit the Shop <span aria-hidden="true">→</span>
+                            </Link>
                         </section>
 
                         <section className="td-panel td-panel-pad">

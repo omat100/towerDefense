@@ -14,6 +14,9 @@ export default function Navbar() {
                 <li><Link href="/base">
                     Base
                 </Link></li>
+                <li><Link href="/how-to-play">
+                    Guide
+                </Link></li>
                 <li><Link href="/attack">
                     Attack
                 </Link></li>

@@ -1426,6 +1426,113 @@ body {
     letter-spacing: 0.06em;
 }
 
+.base-guide {
+    padding: 18px;
+}
+
+.base-guide-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.base-guide-kicker {
+    margin-bottom: 5px;
+    color: var(--td-green-bright);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.base-guide-heading h2 {
+    color: var(--td-text);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.base-guide-mark {
+    display: grid;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    place-items: center;
+    border: 1px solid rgba(127, 191, 106, 0.42);
+    border-radius: 50%;
+    color: var(--td-green-bright);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.base-guide-intro {
+    margin-top: 9px;
+    color: var(--td-muted);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.base-guide-steps {
+    display: grid;
+    gap: 15px;
+    margin: 19px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.base-guide-steps li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+}
+
+.base-guide-number {
+    display: grid;
+    width: 26px;
+    height: 26px;
+    place-items: center;
+    border: 1px solid rgba(148, 163, 120, 0.24);
+    border-radius: 50%;
+    color: var(--td-green-bright);
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.base-guide-steps h3 {
+    color: var(--td-text);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.base-guide-steps p {
+    margin-top: 4px;
+    color: var(--td-muted);
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.base-guide-steps b {
+    color: #dce8d1;
+    font-weight: 700;
+}
+
+.base-guide-shop {
+    display: block;
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(148, 163, 120, 0.16);
+    color: var(--td-green-bright);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-decoration: none;
+}
+
+.base-guide-shop:hover {
+    color: #c3e8a4;
+}
+
 /* ---------- Motion ---------- */
 
 @keyframes tdRise {
