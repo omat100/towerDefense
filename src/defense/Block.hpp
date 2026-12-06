@@ -31,7 +31,8 @@ namespace defense {
 
         protected:
             Block(int health, DefenseType defenseType, float x, float y, int damage,
-                  float range, float attackInterval, types::Reach reach)
+                  float range, float attackInterval,
+                  types::Reach reach = types::Reach::Ground)
                 : GameObject{x, y}, defenseType{defenseType}, health{health},
                   maxHealth{health}, damage{damage}, range{range},
                   attackInterval{attackInterval}, reach{reach} {}

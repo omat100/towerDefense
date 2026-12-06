@@ -9,6 +9,7 @@ defense::Block* systems::findClosestDefense(attack::Block *attacker){
 
     for(defense::Block *defender: types::defenders){
         if(!defender || !defender->isAlive()) continue;
+        if(!types::canTarget(attacker->getReachType(), defender->getReachType())) continue;
 
         const float dist = systems::distance(aPos, defender->getPosition());
         if(dist < minDist){
@@ -29,6 +30,7 @@ attack::Block* systems::findClosestAttack(defense::Block *defender){
 
     for(attack::Block *attacker: types::attackers){
         if(!attacker || !attacker->isAlive()) continue;
+        if(!types::canTarget(defender->getReachType(), attacker->getReachType())) continue;
 
         const float dist = systems::distance(dPos, attacker->getPosition());
         if(dist < minDist){
@@ -48,6 +50,7 @@ std::vector<defense::Block*> systems::findDefenseRadius(attack::Block *attacker,
     const types::Pos aPos = attacker->getPosition();
     for(defense::Block *defender : types::defenders){
         if(!defender || !defender->isAlive()) continue;
+        if(!types::canTarget(attacker->getReachType(), defender->getReachType())) continue;
         
         const float dist = systems::distance(aPos, defender->getPosition());
         if(dist <= radius) allTargets.push_back(defender);
@@ -64,6 +67,7 @@ std::vector<attack::Block*> systems::findAttackRadius(defense::Block *defender, 
     const types::Pos dPos = defender->getPosition();
     for(attack::Block *attacker : types::attackers){
         if(!attacker || !attacker->isAlive()) continue;
+        if(!types::canTarget(defender->getReachType(), attacker->getReachType())) continue;
         
         const float dist = systems::distance(dPos, attacker->getPosition());
         if(dist <= radius) allTargets.push_back(attacker);

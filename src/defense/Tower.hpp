@@ -36,6 +36,7 @@ namespace defense{
                     x, y,
                     static_cast<int>(towerMaps[towerType].second),
                     towerRange,
-                    towerAttackInterval) {}
+                    towerAttackInterval,
+                    types::Reach::GNA) {}
     };
 }
