@@ -5,6 +5,7 @@
 // types
 #include "../types/Levels.hpp"
 #include "../types/Pos.hpp"
+#include "../types/Reach.hpp"
 
 #include "../Core/GameObject.hpp"
 
@@ -26,13 +27,14 @@ namespace defense {
             float attackTimer = 0.f;
             bool isAttacking = false;
             attack::Block *target = nullptr;
+            types::Reach reach;
 
         protected:
             Block(int health, DefenseType defenseType, float x, float y, int damage,
-                  float range, float attackInterval)
+                  float range, float attackInterval, types::Reach reach)
                 : GameObject{x, y}, defenseType{defenseType}, health{health},
                   maxHealth{health}, damage{damage}, range{range},
-                  attackInterval{attackInterval} {}
+                  attackInterval{attackInterval}, reach{reach} {}
 
             virtual void attack(float deltaTime);
 
@@ -51,6 +53,8 @@ namespace defense {
 
             int getDamage() const { return damage; }
             float getRange() const { return range; }
+
+            types::Reach getReachType() const { return reach; }
 
             // for the combat and intelligence
             bool getAttackStatus() const { return isAttacking; }
