@@ -3,7 +3,6 @@ import Link from "next/link";
 
 import {
     ogImageAlt,
-    siteDescription,
     siteName,
     siteUrl,
 } from "@/lib/site";
@@ -42,38 +41,50 @@ export const metadata: Metadata = {
 
 const guideSteps = [
     {
-        title: "Create a free account",
-        text: "Open the sign-in page and register with a username, email, and password. Tower Defense runs in your browser, so there is nothing to download and no payment required.",
+        title: "Build your base",
+        text: "Place buildings on your base, then arrange walls, Cannons, and Towers to protect your Town Hall and resources.",
+        action: "Open your base",
+        href: "/base",
     },
     {
-        title: "Build resource buildings",
-        text: "Place gold mines and elixir mines to generate resources over time. Add gold storages and elixir storages to raise your storage capacity so production does not stop early.",
+        title: "Grow your resources",
+        text: "Add Gold and Elixir producers from the Shop, then leave room in storage for what they make. You’ll need both resources to expand your base and train troops.",
+        action: "Build your economy",
+        href: "/shop",
     },
     {
-        title: "Set up your defenses",
-        text: "Use walls, cannons, and towers to protect your town hall and resource buildings. Arrange them so attackers have to break through your defenses before reaching the center of your base.",
+        title: "Train an army",
+        text: "Choose Soldiers, Tanks, and Balloons at the Training Camp. Build an army that suits the opponent you want to attack.",
+        action: "Train troops",
+        href: "/training",
     },
     {
-        title: "Train troops",
-        text: "Open the training camp and spend gold and elixir to train troops. Build a roster that can handle different base layouts before you start a battle.",
-    },
-    {
-        title: "Attack enemy bases",
-        text: "Choose an opponent, deploy your troops, and destroy as much of their base as you can. Successful attacks earn loot and trophies, and your trophies determine the opponents you face.",
-    },
-    {
-        title: "Create or join a clan",
-        text: "Use the clans page to create your own clan or join an existing one. Clans let you compare progress with other commanders and play as part of a group.",
+        title: "Choose a target and raid",
+        text: "Find an opponent, select a troop, and tap an empty tile to deploy it. Your first deployment starts the battle; destroy buildings to earn loot and stars.",
+        action: "Find an opponent",
+        href: "/search",
     },
 ];
 
-const tips = [
-    "Upgrade your mines early so gold and elixir keep flowing while you are offline.",
-    "Upgrade storages before your mines sit full — production stops when storage is at capacity.",
-    "Keep your town hall and storages behind walls and defenses.",
-    "Train a mix of troops instead of relying on a single unit type.",
-    "Spend resources on upgrades before they pile up, so your base keeps getting stronger.",
-    "Join a clan to compare trophies and stay motivated as you climb.",
+const battleRoles = [
+    {
+        label: "Ground",
+        title: "Soldiers & Tanks",
+        text: "Ground troops attack ground targets. Use them to press through a base and reach its buildings.",
+        tone: "ground",
+    },
+    {
+        label: "Air",
+        title: "Balloons",
+        text: "Balloons fly over ground defenses and attack buildings. Towers can hit them; Cannons cannot.",
+        tone: "air",
+    },
+    {
+        label: "Defense",
+        title: "Walls, Cannons & Towers",
+        text: "Walls absorb attacks but do not fire. Cannons target ground troops; Towers can target both ground and air.",
+        tone: "defense",
+    },
 ];
 
 const jsonLd = {
@@ -82,7 +93,6 @@ const jsonLd = {
     name: "How to Play Tower Defense",
     description:
         "Learn how to build your base, train troops, attack enemy bases, and join clans in Tower Defense.",
-    totalTime: "PT10M",
     step: guideSteps.map((step, index) => ({
         "@type": "HowToStep",
         position: index + 1,
@@ -95,114 +105,100 @@ const jsonLd = {
 export default function HowToPlayPage() {
     return (
         <main className="td-page">
-            <div className="td-wrap">
-                <header className="td-header">
-                    <div className="td-header-main">
-                        <p className="td-kicker">{"// Field Manual"}</p>
+            <div className="td-wrap guide-wrap">
+                <header className="guide-hero">
+                    <div className="guide-hero-copy">
+                        <p className="td-kicker">{"// Commander’s guide"}</p>
                         <h1 className="td-title">How to Play</h1>
                         <p className="td-subtitle">
-                            A practical guide to building your base, training
-                            troops, raiding enemy bases, and joining clans in{" "}
-                            {siteName}.
+                            Build your base, train a force, and take the fight
+                            to a rival. Here’s the fast route from first login
+                            to your first raid.
                         </p>
+                        <div className="guide-hero-actions">
+                            <Link href="/base" className="td-btn td-btn-primary">
+                                Set up your base <span aria-hidden="true">↗</span>
+                            </Link>
+                            <Link href="/training" className="td-btn td-btn-ghost">
+                                Train troops
+                            </Link>
+                        </div>
                     </div>
+                    <aside className="guide-loop" aria-label="The gameplay loop">
+                        <p className="guide-loop-label">The gameplay loop</p>
+                        <ol>
+                            <li><span>01</span> Build</li>
+                            <li><span>02</span> Collect</li>
+                            <li><span>03</span> Train</li>
+                            <li><span>04</span> Raid</li>
+                        </ol>
+                        <p className="guide-loop-foot">Then improve and repeat.</p>
+                    </aside>
                 </header>
 
-                <section className="td-panel td-panel-pad td-landing-section">
-                    <h2 className="td-panel-title">Getting started</h2>
-                    <p className="td-prose-lead">{siteDescription}</p>
-                    <div className="td-home-actions">
-                        <Link href="/auth" className="td-btn td-btn-primary">
-                            Create free account
-                        </Link>
-                        <Link href="/" className="td-btn td-btn-ghost">
-                            Back to home
-                        </Link>
+                <section aria-labelledby="steps-title" className="guide-section">
+                    <div className="guide-section-heading">
+                        <div>
+                            <p className="guide-overline">Your first deployment</p>
+                            <h2 id="steps-title">Four steps to your first raid</h2>
+                        </div>
+                        <p>Follow the loop at your own pace. You can return to your base between battles.</p>
                     </div>
-                </section>
-
-                <section
-                    aria-labelledby="steps-title"
-                    className="td-panel td-panel-pad td-landing-section"
-                >
-                    <h2 id="steps-title" className="td-panel-title">
-                        Step-by-step guide
-                    </h2>
-                    <ol className="td-steps">
+                    <ol className="guide-step-grid">
                         {guideSteps.map((step, index) => (
-                            <li
-                                key={step.title}
-                                id={`step-${index + 1}`}
-                                className="td-step"
-                            >
-                                <span className="td-step-number">
-                                    {String(index + 1).padStart(2, "0")}
-                                </span>
-                                <h3 className="td-step-title">{step.title}</h3>
-                                <p className="td-step-text">{step.text}</p>
+                            <li key={step.title} id={`step-${index + 1}`} className="guide-step-card">
+                                <span className="guide-step-number">0{index + 1}</span>
+                                <h3>{step.title}</h3>
+                                <p>{step.text}</p>
+                                <Link href={step.href} className="guide-step-link">
+                                    {step.action}<span aria-hidden="true"> →</span>
+                                </Link>
                             </li>
                         ))}
                     </ol>
                 </section>
 
-                <section
-                    aria-labelledby="tips-title"
-                    className="td-panel td-panel-pad td-landing-section td-prose"
-                >
-                    <h2 id="tips-title" className="td-panel-title">
-                        Tips for a stronger base
-                    </h2>
-                    <ul>
-                        {tips.map((tip) => (
-                            <li key={tip}>{tip}</li>
+                <section aria-labelledby="battle-title" className="guide-section guide-battle-section">
+                    <div className="guide-section-heading">
+                        <div>
+                            <p className="guide-overline">Know your matchups</p>
+                            <h2 id="battle-title">Ground or air?</h2>
+                        </div>
+                        <p>Choose troops with the enemy’s defenses in mind.</p>
+                    </div>
+                    <div className="guide-role-grid">
+                        {battleRoles.map((role) => (
+                            <article key={role.title} className={`guide-role-card guide-role-${role.tone}`}>
+                                <span>{role.label}</span>
+                                <h3>{role.title}</h3>
+                                <p>{role.text}</p>
+                            </article>
                         ))}
-                    </ul>
+                    </div>
                 </section>
 
-                <section
-                    aria-labelledby="guide-faq-title"
-                    className="td-panel td-panel-pad td-landing-section"
-                >
-                    <h2 id="guide-faq-title" className="td-panel-title">
-                        Common questions
-                    </h2>
-                    <dl className="td-faq">
-                        <div className="td-faq-item">
-                            <dt className="td-faq-q">
-                                Is Tower Defense free to play?
-                            </dt>
-                            <dd className="td-faq-a">
-                                Yes. The game is free to play in your browser.
-                            </dd>
-                        </div>
-                        <div className="td-faq-item">
-                            <dt className="td-faq-q">
-                                Do I need to download the game?
-                            </dt>
-                            <dd className="td-faq-a">
-                                No. Create an account and play in your browser.
-                            </dd>
-                        </div>
-                        <div className="td-faq-item">
-                            <dt className="td-faq-q">
-                                Can I play with other people?
-                            </dt>
-                            <dd className="td-faq-a">
-                                Yes. You can attack other players&apos; bases
-                                and create or join clans.
-                            </dd>
-                        </div>
-                    </dl>
+                <section className="guide-bottom-grid">
+                    <div className="guide-tip-panel">
+                        <p className="guide-overline">Field notes</p>
+                        <h2>Make each raid count</h2>
+                        <ul>
+                            <li>Protect your Town Hall and resource buildings with walls and defenses.</li>
+                            <li>Keep storage space open so your resources can continue to accumulate.</li>
+                            <li>Use Balloons when Cannons are the main threat; watch out for Towers.</li>
+                        </ul>
+                    </div>
+                    <div className="guide-next-panel">
+                        <p className="guide-overline">Ready, Commander?</p>
+                        <h2>Your base is waiting.</h2>
+                        <p>Start by checking your layout, then train a few troops for your first attack.</p>
+                        <Link href="/base" className="td-btn td-btn-primary">Go to your base <span aria-hidden="true">↗</span></Link>
+                        <Link href="/clans" className="guide-clan-link">Looking for a crew? Explore clans →</Link>
+                    </div>
                 </section>
 
-                <footer className="td-footer">
-                    <p>
-                        Ready to start?{" "}
-                        <Link href="/auth">Create a free account</Link>.
-                    </p>
-                    <p>
-                        <Link href="/about">About Tower Defense</Link>
-                    </p>
+                <footer className="td-footer guide-footer">
+                    <p>Need the overview? <Link href="/about">Learn about {siteName}</Link>.</p>
+                    <Link href="/">Back to home</Link>
                 </footer>
             </div>
 

@@ -2116,6 +2116,371 @@ body {
     text-underline-offset: 2px;
 }
 
+/* How to Play */
+.guide-wrap {
+    max-width: 1160px;
+    padding-top: 38px;
+}
+
+.guide-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(250px, 0.7fr);
+    align-items: center;
+    gap: clamp(28px, 6vw, 76px);
+    min-height: 330px;
+    margin-bottom: 54px;
+    padding: clamp(28px, 5vw, 58px);
+    overflow: hidden;
+    border: 1px solid rgba(148, 163, 120, 0.28);
+    border-radius: 5px;
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(95, 143, 70, 0.22), transparent 50%),
+        linear-gradient(125deg, rgba(14, 21, 14, 0.96), rgba(8, 12, 9, 0.88));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+}
+
+.guide-hero::after {
+    content: "";
+    position: absolute;
+    right: -75px;
+    bottom: -150px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(127, 191, 106, 0.12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 34px rgba(127, 191, 106, 0.025), 0 0 0 68px rgba(127, 191, 106, 0.02);
+    pointer-events: none;
+}
+
+.guide-hero-copy,
+.guide-loop {
+    position: relative;
+    z-index: 1;
+}
+
+.guide-hero .td-title {
+    margin-top: 12px;
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+}
+
+.guide-hero .td-subtitle {
+    max-width: 52ch;
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.guide-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+}
+
+.guide-loop {
+    padding: 22px 24px;
+    border: 1px solid rgba(148, 163, 120, 0.22);
+    border-radius: 4px;
+    background: rgba(4, 8, 5, 0.55);
+    backdrop-filter: blur(8px);
+}
+
+.guide-loop-label,
+.guide-overline {
+    color: var(--td-green-bright);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.guide-loop ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+    margin: 20px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-loop li {
+    color: var(--td-text);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.guide-loop li span {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--td-muted);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+}
+
+.guide-loop-foot {
+    padding-top: 13px;
+    border-top: 1px solid rgba(148, 163, 120, 0.16);
+    color: var(--td-muted);
+    font-size: 11px;
+}
+
+.guide-section {
+    margin-top: 48px;
+}
+
+.guide-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.guide-section-heading h2,
+.guide-tip-panel h2,
+.guide-next-panel h2 {
+    margin-top: 7px;
+    color: var(--td-text);
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    font-weight: 850;
+    letter-spacing: 0.015em;
+}
+
+.guide-section-heading > p {
+    max-width: 42ch;
+    color: var(--td-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.guide-step-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: guide;
+}
+
+.guide-step-card {
+    display: flex;
+    min-height: 240px;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid rgba(148, 163, 120, 0.2);
+    border-radius: 4px;
+    background: linear-gradient(155deg, rgba(28, 37, 26, 0.88), rgba(9, 13, 9, 0.88));
+    counter-increment: guide;
+}
+
+.guide-step-number {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(127, 191, 106, 0.42);
+    border-radius: 50%;
+    color: var(--td-green-bright);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.guide-step-card h3 {
+    margin-top: 18px;
+    color: var(--td-text);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.guide-step-card > p {
+    margin-top: 9px;
+    color: var(--td-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.guide-step-link {
+    margin-top: auto;
+    padding-top: 18px;
+    color: var(--td-green-bright);
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.guide-step-link:hover,
+.guide-clan-link:hover {
+    color: #c3e8a4;
+}
+
+.guide-role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.guide-role-card {
+    min-height: 170px;
+    padding: 21px;
+    border: 1px solid rgba(148, 163, 120, 0.2);
+    border-radius: 4px;
+    background: rgba(12, 17, 12, 0.82);
+}
+
+.guide-role-card > span {
+    color: var(--td-green-bright);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.guide-role-air > span {
+    color: #c4a7ff;
+}
+
+.guide-role-defense > span {
+    color: var(--td-gold);
+}
+
+.guide-role-card h3 {
+    margin-top: 10px;
+    color: var(--td-text);
+    font-size: 15px;
+}
+
+.guide-role-card p,
+.guide-next-panel > p {
+    margin-top: 8px;
+    color: var(--td-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.guide-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    gap: 14px;
+    margin-top: 48px;
+}
+
+.guide-tip-panel,
+.guide-next-panel {
+    padding: clamp(22px, 3vw, 30px);
+    border: 1px solid rgba(148, 163, 120, 0.2);
+    border-radius: 4px;
+    background: rgba(12, 17, 12, 0.86);
+}
+
+.guide-tip-panel ul {
+    display: grid;
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.guide-tip-panel li {
+    position: relative;
+    padding-left: 19px;
+    color: var(--td-muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.guide-tip-panel li::before {
+    content: "";
+    position: absolute;
+    top: 0.58em;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--td-green-bright);
+    box-shadow: 0 0 10px rgba(127, 191, 106, 0.5);
+}
+
+.guide-next-panel {
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(91, 134, 65, 0.18), transparent 58%),
+        rgba(12, 17, 12, 0.9);
+}
+
+.guide-next-panel .td-btn {
+    margin-top: 20px;
+}
+
+.guide-clan-link {
+    display: block;
+    margin-top: 17px;
+    color: var(--td-muted);
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.guide-footer {
+    margin-top: 40px;
+}
+
+@media (max-width: 1000px) {
+    .guide-step-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .guide-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-bottom: 40px;
+    }
+
+    .guide-loop {
+        max-width: 440px;
+    }
+
+    .guide-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .guide-role-grid,
+    .guide-bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .guide-wrap {
+        padding: 20px 14px 42px;
+    }
+
+    .guide-hero {
+        min-height: 0;
+        padding: 24px 20px;
+    }
+
+    .guide-hero .td-title {
+        font-size: clamp(2.5rem, 13vw, 3.5rem);
+    }
+
+    .guide-step-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .guide-step-card {
+        min-height: 0;
+    }
+
+    .guide-step-link {
+        padding-top: 14px;
+    }
+}
+
 @media (max-width: 900px) {
     .td-steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));
