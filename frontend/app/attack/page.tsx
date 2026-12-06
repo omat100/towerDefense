@@ -198,10 +198,29 @@ function drawBattle(
             radius: 7
         };
 
+        if (unit.type === "balloon") {
+            // A ground shadow and a dashed ring make the balloon's aerial
+            // reach visible without changing the position reported by WASM.
+            ctx.beginPath();
+            ctx.ellipse(unit.x + 3, unit.y + 7, 7, 3, 0, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
+            ctx.fill();
+        }
+
         ctx.beginPath();
         ctx.arc(unit.x, unit.y, style.radius, 0, Math.PI * 2);
         ctx.fillStyle = style.color;
         ctx.fill();
+
+        if (unit.type === "balloon") {
+            ctx.beginPath();
+            ctx.arc(unit.x, unit.y, style.radius + 4, 0, Math.PI * 2);
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = "rgba(216, 180, 254, 0.9)";
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
 
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 1.5;
@@ -215,6 +234,17 @@ function drawBattle(
             unit.health,
             unit.maxHealth
         );
+    }
+
+    // Towers are the only current defense that can target aerial troops.
+    for (const unit of snapshot.defenses) {
+        if (unit.type !== "tower") continue;
+
+        ctx.fillStyle = "#dbeafe";
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText("AIR", unit.x, unit.y - 20);
     }
 }
 
@@ -740,11 +770,24 @@ export default function AttackPage() {
                                                 : ""
                                         }`}
                                     >
-                                        <span>{troop.type}</span>
+                                        <span>
+                                            {troop.type}
+                                            <small className="td-troop-reach">
+                                                {troop.type === "Balloon"
+                                                    ? "Air · attacks ground"
+                                                    : "Ground"}
+                                            </small>
+                                        </span>
                                         <b>{troop.count}</b>
                                     </button>
                                 ))}
                             </div>
+
+                            <p className="td-note td-note-inline">
+                                Balloons fly over ground defenses and attack
+                                buildings. Towers can target them; cannons
+                                cannot.
+                            </p>
 
                             {phase === "ready" && totalTroops > 0 && (
                                 <p className="td-note td-note-inline">

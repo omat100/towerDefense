@@ -1484,6 +1484,15 @@ body {
     letter-spacing: 0.02em;
 }
 
+.td-troop-reach {
+    display: block;
+    margin-top: 4px;
+    color: var(--td-muted);
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
 .td-troop-btn:hover:not(:disabled) {
     border-color: var(--td-line-strong);
 }
