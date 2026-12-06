@@ -6,6 +6,7 @@
 // types
 #include "../types/Levels.hpp"
 #include "../types/Pos.hpp"
+#include "../types/Reach.hpp"
 
 // std
 #include <cstdint>
@@ -35,6 +36,7 @@ namespace attack{
                     x, y,
                     static_cast<int>(balloonMaps[balloonType].second),
                     balloonRange,
-                    balloonAttackInterval) {}
+                    balloonAttackInterval,
+                    types::Reach::Ariel) {}
     };
 }

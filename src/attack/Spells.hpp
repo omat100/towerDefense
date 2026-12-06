@@ -7,6 +7,7 @@
 
 #include "../types/Pos.hpp"
 #include "../types/Levels.hpp"
+#include "../types/Reach.hpp"
 
 #include "../sytems/Intelligence.hpp"
 #include "../sytems/Combat.hpp"
@@ -31,7 +32,7 @@ namespace attack
             types::Levels level;
         public:
             Spells(types::Levels level, float x, float y)
-            : Block(0, 1, AttackType::spells, x, y, 0, 0, 0), level{level} {};
+            : Block(0, 1, AttackType::spells, x, y, 0, 0, 0, types::Reach::Ground), level{level} {};
 
 
             // need to start adding levels

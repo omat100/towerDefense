@@ -6,6 +6,7 @@
 // types
 #include "../types/Levels.hpp"
 #include "../types/Pos.hpp"
+#include "../types/Reach.hpp"
 
 // std
 #include <cstdint>
@@ -35,6 +36,6 @@ namespace attack{
                     x, y,
                     static_cast<int>(tankMaps[tankType].second),
                     tankRange,
-                    tankAttackInterval) {}
+                    tankAttackInterval, types::Reach::Ground) {}
     };
 }
