@@ -26,6 +26,7 @@
 namespace systems
 {
     defense::Block *findClosestDefense(attack::Block *attacker);
+    defense::Block *findAttackTarget(attack::Block *attacker);
     attack::Block *findClosestAttack(defense::Block *defender);
     std::vector<defense::Block*> findDefenseRadius(attack::Block *attacker, float radius);
     template<typename From, typename To>

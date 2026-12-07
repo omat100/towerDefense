@@ -18,6 +18,7 @@ namespace systems
     types::Pos directionVector(types::Pos start, types::Pos end);
     float distance(types::Pos start, types::Pos end);
     float distance(types::Pos directionVector);
+    float distanceToSegment(types::Pos point, types::Pos start, types::Pos end);
     types::Pos unitVector(types::Pos directionVector);
     types::Pos scale(types::Pos vector, float scalar);
 } // namespace systems

@@ -28,7 +28,7 @@ void attack::Block::update(float deltaTime){
 void attack::Block::attack(float deltaTime){
     if(!isAlive()) return;
     if(!target || !target->isAlive()){
-        target = systems::findClosestDefense(this);
+        target = systems::findAttackTarget(this);
         attackTimer = 0.f;
     }
     if(!target){
