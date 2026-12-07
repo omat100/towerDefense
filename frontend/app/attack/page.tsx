@@ -263,6 +263,25 @@ function getStars(destruction: number, townHallAlive: boolean) {
     return townHallAlive ? 0 : 1;
 }
 
+// Walls only buy time for the real defenses, so they do not count towards
+// objectives (stars and battle completion).
+function getObjectiveHealth(defenses: BattleUnit[], useMaxHealth = false) {
+    let health = 0;
+
+    for (const unit of defenses) {
+        if (unit.type === "wall") continue;
+        health += useMaxHealth ? unit.maxHealth : unit.health;
+    }
+
+    return health;
+}
+
+function getObjectiveDestruction(remaining: number, initial: number) {
+    if (initial <= 0) return 0;
+
+    return Math.min(1, Math.max(0, 1 - remaining / initial));
+}
+
 function spawnTroop(game: BattleGame, type: TroopType, x: number, y: number) {
     switch (type) {
         case "Soldier":
@@ -295,12 +314,14 @@ export default function AttackPage() {
     });
     const usedRef = useRef<Partial<Record<TroopType, number>>>({});
     const payloadRef = useRef<EndBattlePayload | null>(null);
+    const initialObjectiveHealthRef = useRef(0);
 
     const [phase, setPhase] = useState<Phase>("loading");
     const [base, setBase] = useState<AttackBase | null>(null);
     const [troops, setTroops] = useState<AttackTroop[]>([]);
     const [selectedTroop, setSelectedTroop] = useState<TroopType>("Soldier");
     const [stats, setStats] = useState<BattleStats | null>(null);
+    const [objectiveDestruction, setObjectiveDestruction] = useState(0);
     const [error, setError] = useState("");
     const [result, setResult] = useState<EndBattleResponse | null>(null);
     const [outcome, setOutcome] = useState<{
@@ -336,17 +357,21 @@ export default function AttackPage() {
     }, []);
 
     const finishBattle = useCallback(
-        (battleStats: BattleStats) => {
+        (battleStats: BattleStats, finalObjectiveDestruction: number) => {
             if (endedRef.current) return;
 
             endedRef.current = true;
             startedRef.current = false;
             hoverRef.current = null;
             setStats(battleStats);
+            setObjectiveDestruction(finalObjectiveDestruction);
 
             const enemy = baseRef.current;
             const destruction = getDestruction(battleStats);
-            const stars = getStars(destruction, battleStats.townHallAlive);
+            const stars = getStars(
+                finalObjectiveDestruction,
+                battleStats.townHallAlive
+            );
 
             if (!enemy) {
                 setError("Enemy base data is missing.");
@@ -401,6 +426,8 @@ export default function AttackPage() {
                 deploySlotRef.current = 0;
                 usedRef.current = {};
                 payloadRef.current = null;
+                initialObjectiveHealthRef.current = 0;
+                setObjectiveDestruction(0);
 
                 baseRef.current = baseData;
                 setBase(baseData);
@@ -470,7 +497,12 @@ export default function AttackPage() {
                     }
                 }
 
-                setStats(game.snapshot().stats);
+                const initialSnapshot = game.snapshot();
+                initialObjectiveHealthRef.current = getObjectiveHealth(
+                    initialSnapshot.defenses,
+                    true
+                );
+                setStats(initialSnapshot.stats);
                 setPhase("ready");
 
                 function loop(time: number) {
@@ -511,8 +543,18 @@ export default function AttackPage() {
                         occupiedRef.current
                     );
 
+                    const remainingObjectiveHealth = getObjectiveHealth(
+                        snapshot.defenses
+                    );
+                    const currentObjectiveDestruction =
+                        getObjectiveDestruction(
+                            remainingObjectiveHealth,
+                            initialObjectiveHealthRef.current
+                        );
+
                     if (!endedRef.current && frame % 6 === 0) {
                         setStats(snapshot.stats);
+                        setObjectiveDestruction(currentObjectiveDestruction);
                     }
                     frame++;
 
@@ -520,16 +562,19 @@ export default function AttackPage() {
                         const outOfTroops = TROOP_ORDER.every(
                             (type) => countsRef.current[type] <= 0
                         );
-                        const allDefensesDown =
-                            snapshot.stats.initialDefenseHealth > 0 &&
-                            snapshot.stats.remainingDefenseHealth <= 0;
+                        const allObjectivesDown =
+                            initialObjectiveHealthRef.current > 0 &&
+                            remainingObjectiveHealth <= 0;
 
                         if (
-                            allDefensesDown ||
+                            allObjectivesDown ||
                             (outOfTroops &&
                                 snapshot.stats.attackerCount === 0)
                         ) {
-                            finishBattle(snapshot.stats);
+                            finishBattle(
+                                snapshot.stats,
+                                currentObjectiveDestruction
+                            );
                         }
                     }
 
@@ -562,7 +607,7 @@ export default function AttackPage() {
 
     const destruction = getDestruction(stats);
     const starsPreview = stats
-        ? getStars(destruction, stats.townHallAlive)
+        ? getStars(objectiveDestruction, stats.townHallAlive)
         : 0;
     const totalTroops = troops.reduce(
         (sum, troop) => sum + troop.count,
@@ -646,7 +691,13 @@ export default function AttackPage() {
         const game = gameRef.current;
         if (!game || phase !== "battle" || endedRef.current) return;
 
-        finishBattle(game.snapshot().stats);
+        const snapshot = game.snapshot();
+        const objectiveDestruction = getObjectiveDestruction(
+            getObjectiveHealth(snapshot.defenses),
+            initialObjectiveHealthRef.current
+        );
+
+        finishBattle(snapshot.stats, objectiveDestruction);
     }
 
     return (
