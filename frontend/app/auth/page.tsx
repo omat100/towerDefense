@@ -119,16 +119,29 @@ export default function Auth() {
                     {/* LEFT: Register image */}
                     <div className="auth-image">
                         {slideOrder.map((slideIndex, index) => (
-                            <Image
+                            <div
                                 key={loginSlides[slideIndex]}
-                                src={loginSlides[slideIndex]}
-                                alt=""
-                                fill
-                                sizes="50vw"
-                                quality={100}
-                                loading="eager"
-                                className={`auth-background${index === activeSlide ? " is-active" : ""}`}
-                            />
+                                className={`auth-slide${index === activeSlide ? " is-active" : ""}`}
+                            >
+                                <Image
+                                    src={loginSlides[slideIndex]}
+                                    alt=""
+                                    fill
+                                    sizes="50vw"
+                                    quality={100}
+                                    loading="eager"
+                                    className="auth-slide-fill"
+                                />
+                                <Image
+                                    src={loginSlides[slideIndex]}
+                                    alt=""
+                                    fill
+                                    sizes="50vw"
+                                    quality={100}
+                                    loading="eager"
+                                    className="auth-slide-image"
+                                />
+                            </div>
                         ))}
                     </div>
 

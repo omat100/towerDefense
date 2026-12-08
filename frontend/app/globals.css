@@ -47,7 +47,7 @@ body {
         animation: none;
     }
 
-    .auth-background {
+    .auth-slide {
         transition: none;
     }
 }
@@ -69,12 +69,35 @@ body {
 
 .auth-background {
     object-fit: cover;
+}
+
+.auth-slide {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
     opacity: 0;
     transition: opacity 900ms ease-in-out;
 }
 
-.auth-background.is-active {
+.auth-slide.is-active {
     opacity: 1;
+    z-index: 1;
+}
+
+.auth-slide-fill,
+.auth-slide-image {
+    z-index: 0;
+}
+
+.auth-slide-fill {
+    object-fit: cover;
+    filter: blur(14px) brightness(0.55);
+    transform: scale(1.08);
+}
+
+.auth-slide-image {
+    object-fit: contain;
+    z-index: 1;
 }
 
 /* Form side (right on login, left on register) */
