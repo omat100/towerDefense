@@ -4,6 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import { clearSession, getTokenExpiry } from "@/lib/session";
+import {
+    WinterEffects,
+    WinterThemeProvider,
+    WinterThemeToggle,
+} from "./WinterTheme";
 
 const PUBLIC_PATHS = new Set(["/", "/how-to-play", "/about"]);
 
@@ -99,8 +104,14 @@ export default function AuthGuard({
 
     if (!authorized) return null;
 
-    return <>
-    <Navbar />
-    {children}
-    </>;
+    return (
+        <WinterThemeProvider>
+            <Navbar />
+            <WinterEffects />
+            {pathname === "/auth" && (
+                <WinterThemeToggle className="winter-toggle-auth" />
+            )}
+            {children}
+        </WinterThemeProvider>
+    );
 }

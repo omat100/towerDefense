@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import LogoutButton from "./LogoutButton";
+import { WinterThemeToggle } from "./WinterTheme";
 
 import { usePathname } from "next/navigation";
 
@@ -39,6 +40,9 @@ export default function Navbar() {
                         </li>
                     );
                 })}
+                <li>
+                    <WinterThemeToggle />
+                </li>
                 <li>
                     <LogoutButton />
                 </li>
