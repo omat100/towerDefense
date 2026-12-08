@@ -6,32 +6,39 @@ import { usePathname } from "next/navigation";
 
 export default function Navbar() {
     const pathname = usePathname();
-    if(pathname == "/auth") return null;
+    if (pathname === "/auth") return null;
+
+    const links = [
+        { href: "/base", label: "Base" },
+        { href: "/attack", label: "Attack" },
+        { href: "/training", label: "Train" },
+        { href: "/shop", label: "Shop" },
+        { href: "/clans", label: "Clans" },
+        { href: "/profile", label: "Profile" },
+        { href: "/search", label: "Search" },
+        { href: "/how-to-play", label: "Guide" },
+    ];
+
     return (
-        <nav className="navbar">
-            <h3><b>Tower Defense</b></h3>
+        <nav className="navbar" aria-label="Main navigation">
+            <Link href="/base" className="navbar-brand">
+                <span className="navbar-brand-mark" aria-hidden="true">TD</span>
+                <span>Tower Defense</span>
+            </Link>
             <ul>
-                <li><Link href="/base">
-                    Base
-                </Link></li>
-                <li><Link href="/how-to-play">
-                    Guide
-                </Link></li>
-                <li><Link href="/attack">
-                    Attack
-                </Link></li>
-                <li><Link href="/training">
-                    Train
-                </Link></li>
-                <li><Link href="/profile">
-                    Profile
-                </Link></li>
-                <li><Link href="/search">
-                    Search
-                </Link></li>
-                <li><Link href="/clans">
-                    Clans
-                </Link></li>
+                {links.map(({ href, label }) => {
+                    const active = pathname === href || pathname.startsWith(`${href}/`);
+                    return (
+                        <li key={href}>
+                            <Link
+                                href={href}
+                                aria-current={active ? "page" : undefined}
+                            >
+                                {label}
+                            </Link>
+                        </li>
+                    );
+                })}
                 <li>
                     <LogoutButton />
                 </li>
