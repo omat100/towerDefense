@@ -24,7 +24,7 @@ export default function Auth() {
 
                 return progress + 1;
             });
-        }, 100);
+        }, 20);
 
         return () => window.clearInterval(progressTimer);
     }, [isLoggingIn]);
