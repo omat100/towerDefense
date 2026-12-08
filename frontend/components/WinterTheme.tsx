@@ -83,13 +83,15 @@ export function WinterThemeToggle({ className = "" }: { className?: string }) {
     );
 }
 
-const flakes = Array.from({ length: 32 }, (_, index) => ({
+const flakes = Array.from({ length: 52 }, (_, index) => ({
     left: `${(index * 47 + 13) % 100}%`,
     delay: `${-((index * 7) % 29)}s`,
-    duration: `${17 + ((index * 11) % 15)}s`,
-    size: `${7 + ((index * 5) % 9)}px`,
-    opacity: 0.18 + ((index * 13) % 35) / 100,
+    duration: `${13 + ((index * 7) % 12)}s`,
+    size: `${2 + ((index * 3) % 4)}px`,
+    opacity: 0.24 + ((index * 13) % 31) / 100,
 }));
+
+const reindeer = Array.from({ length: 9 }, (_, index) => index);
 
 export function WinterEffects() {
     const { enabled } = useWinterTheme();
@@ -106,50 +108,81 @@ export function WinterEffects() {
                             left: flake.left,
                             animationDelay: flake.delay,
                             animationDuration: flake.duration,
-                            fontSize: flake.size,
+                            width: flake.size,
+                            height: flake.size,
                             opacity: flake.opacity,
                         }}
-                    >
-                        {index % 4 === 0 ? "·" : "❄"}
-                    </span>
+                    />
                 ))}
             </div>
             <div className="winter-sleigh" aria-hidden="true">
-                <svg viewBox="0 0 330 100" role="presentation">
-                    <g
-                        fill="none"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="3"
-                    >
-                        <path d="M34 50h151" strokeDasharray="5 7" opacity=".55" />
-                        <path d="M42 43c7-10 18-13 28-8l8 5 10-2 9 5-6 7H61l-9 7-7-2 5-8-8-4Z" />
-                        <path d="m87 43 8-12 6-2 2 6 7 2-8 3m-7-4 3-8 6-4m-6 4-6-4" />
-                        <path d="m58 53-3 13m17-13 3 13m-27-12-7 11m28-13 8 13" />
-                        <path d="M105 43c7-10 18-13 28-8l8 5 10-2 9 5-6 7h-30l-9 7-7-2 5-8-8-4Z" />
-                        <path d="m150 43 8-12 6-2 2 6 7 2-8 3m-7-4 3-8 6-4m-6 4-6-4" />
-                        <path d="m121 53-3 13m17-13 3 13m-27-12-7 11m28-13 8 13" />
-                    </g>
+                <svg viewBox="0 0 740 125" role="presentation">
                     <path
-                        d="M190 52h89l-13 20h-57c-11 0-17-7-19-20Z"
-                        fill="#a9473b"
-                        stroke="#f0d28b"
+                        d="M118 71C286 57 506 86 705 67"
+                        fill="none"
+                        stroke="#e8d59a"
+                        strokeDasharray="4 7"
+                        strokeLinecap="round"
+                        strokeWidth="2.5"
+                        opacity=".72"
+                    />
+                    {reindeer.map((deer) => (
+                        <g
+                            key={deer}
+                            transform={`translate(${136 + deer * 63} ${deer % 2 === 0 ? 18 : 11})`}
+                        >
+                            <path
+                                d="M3 36c7-12 23-15 35-8l8 5 9-2 7 5-5 6H43l-7 9-5-1 4-9H20l-7 10H9l3-10-8-4z"
+                                fill="#dfe9e7"
+                            />
+                            <path
+                                d="M47 34 51 25l7-3 6 5 8 2-1 5-8 1-6 7-5-2 3-7-6 2Z"
+                                fill="#eaf1ef"
+                            />
+                            <path
+                                d="m56 24 1-8-5-5m5 5 6-7m-3 10 9-4m-9 4 2-9"
+                                fill="none"
+                                stroke="#dfe9e7"
+                                strokeLinecap="round"
+                                strokeWidth="2.4"
+                            />
+                            <path
+                                d="m18 51-3 14m18-14 3 14m-27-13-6 12m26-13 8 13"
+                                fill="none"
+                                stroke="#dfe9e7"
+                                strokeLinecap="round"
+                                strokeWidth="2.5"
+                            />
+                            <path d="M11 39h3m26-2h3" stroke="#e8d59a" strokeWidth="2" />
+                            {deer === reindeer.length - 1 && (
+                                <circle cx="71" cy="31" r="3.7" fill="#e65e56" />
+                            )}
+                        </g>
+                    ))}
+                    <path
+                        d="M18 73h99l-10 18H50c-17 0-28-6-32-18Z"
+                        fill="#9f4036"
+                        stroke="#e8d59a"
                         strokeWidth="3"
                     />
                     <path
-                        d="M186 74c23 13 69 13 92-1"
+                        d="M14 94c27 14 83 14 107-2"
                         fill="none"
-                        stroke="#e7edf0"
+                        stroke="#e6eff0"
                         strokeLinecap="round"
                         strokeWidth="4"
                     />
-                    <path d="M212 48c2-16 14-23 27-17l10 11-4 13h-30Z" fill="#b5483b" />
-                    <circle cx="236" cy="32" r="9" fill="#f2d7b8" />
-                    <path d="m228 27 3-10 16 5-2 7Z" fill="#b5483b" />
-                    <circle cx="244" cy="22" r="3" fill="#f0d28b" />
-                    <path d="M218 50h31" stroke="#f0d28b" strokeWidth="3" />
-                    <circle cx="207" cy="57" r="4" fill="#f0d28b" />
+                    <circle cx="39" cy="87" r="5" fill="#e8d59a" />
+                    <circle cx="91" cy="87" r="5" fill="#e8d59a" />
+                    <path d="M40 71c-1-18 10-28 25-27l13 8-3 20H40Z" fill="#b8473d" />
+                    <path d="M49 72h27" stroke="#f3e9d4" strokeWidth="5" />
+                    <circle cx="64" cy="39" r="11" fill="#f1d7bd" />
+                    <path d="M53 40c3 8 10 12 17 8l4 12-12 7-13-9Z" fill="#f4f0e6" />
+                    <path d="m53 34 4-12 18 4-2 9Z" fill="#b8473d" />
+                    <path d="M56 31h18" stroke="#f6f0e3" strokeWidth="4" />
+                    <circle cx="75" cy="25" r="4" fill="#e8d59a" />
+                    <path d="M33 58c-8-11-3-20 5-21 8-1 11 8 9 16" fill="#4f7959" />
+                    <path d="m36 44 8 4m-7 2 8 4" stroke="#e8d59a" strokeWidth="2" />
                 </svg>
             </div>
         </div>
