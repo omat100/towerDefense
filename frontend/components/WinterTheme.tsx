@@ -185,6 +185,11 @@ export function WinterEffects() {
                     <path d="m36 44 8 4m-7 2 8 4" stroke="#e8d59a" strokeWidth="2" />
                 </svg>
             </div>
+            <div className="winter-gifts" aria-hidden="true">
+                <span className="winter-gift winter-gift-one" />
+                <span className="winter-gift winter-gift-two" />
+                <span className="winter-gift winter-gift-three" />
+            </div>
         </div>
     );
 }

@@ -94,7 +94,7 @@ export default function ShopPage() {
                 <header className="td-header">
                     <div className="td-header-main">
                         <p className="td-kicker">
-                            {"// Forward Operating Base"}
+                            {" Forward Operating Base"}
                         </p>
                         <h1 className="td-title">Requisitions</h1>
                         <p className="td-subtitle">
