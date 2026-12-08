@@ -84,6 +84,19 @@ body {
     z-index: 1;
 }
 
+.auth-slide::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(7, 13, 10, 0.08) 0%,
+        rgba(7, 13, 10, 0.24) 100%
+    );
+    content: "";
+    pointer-events: none;
+}
+
 .auth-slide-fill,
 .auth-slide-image {
     z-index: 0;
@@ -91,13 +104,14 @@ body {
 
 .auth-slide-fill {
     object-fit: cover;
-    filter: blur(14px) brightness(0.55);
-    transform: scale(1.08);
+    filter: blur(18px) brightness(0.38) saturate(0.65);
+    transform: scale(1.1);
 }
 
 .auth-slide-image {
     object-fit: contain;
     z-index: 1;
+    filter: saturate(0.78) contrast(1.04) brightness(0.86);
 }
 
 /* Form side (right on login, left on register) */
@@ -111,7 +125,11 @@ body {
 }
 
 .auth-right.login-background {
-    background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.48)),
+    background: linear-gradient(
+            135deg,
+            rgba(7, 13, 10, 0.94),
+            rgba(8, 14, 11, 0.88)
+        ),
         url("/static/login-embers.png") center / cover no-repeat;
 }
 
@@ -119,11 +137,16 @@ body {
 .login-form {
     display: flex;
     flex-direction: column;
-    gap: 22px;
-    width: 80%;
-    padding: 36px;
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    gap: 24px;
+    width: min(100%, 440px);
+    padding: 40px;
+    border: 1px solid rgba(132, 166, 143, 0.22);
+    border-radius: 20px;
+    background: rgba(10, 18, 14, 0.88);
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(18px);
 }
 
 /* Registration form */
@@ -143,9 +166,9 @@ body {
 
 .login-heading h3 {
     color: white;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.4px;
 }
 
 .login-heading p {
@@ -170,12 +193,13 @@ body {
 .form-group input {
     width: 100%;
     padding: 12px 14px;
-    border: 1px solid #3f3f46;
-    border-radius: 8px;
-    background: #27272a;
+    border: 1px solid rgba(161, 177, 166, 0.2);
+    border-radius: 10px;
+    background: rgba(5, 11, 8, 0.72);
     color: white;
     outline: none;
-    transition: 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
 .form-group input::placeholder {
@@ -183,8 +207,9 @@ body {
 }
 
 .form-group input:focus {
-    border-color: #105233;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    border-color: #4f9a6b;
+    background: rgba(5, 11, 8, 0.92);
+    box-shadow: 0 0 0 3px rgba(79, 154, 107, 0.2);
 }
 
 /* Login / Register button */
@@ -199,7 +224,7 @@ body {
     padding: 13px;
     border: none;
     border-radius: 8px;
-    background: #105233;
+    background: linear-gradient(135deg, #17663e, #10472e);
     color: white;
     font-weight: 600;
     cursor: pointer;
@@ -207,8 +232,8 @@ body {
 }
 
 .login-button:hover {
-    background: #1c7c4f;
-    box-shadow: 0 5px 20px rgba(99, 102, 241, 0.2);
+    background: linear-gradient(135deg, #21804e, #155b39);
+    box-shadow: 0 7px 22px rgba(31, 111, 68, 0.28);
 }
 
 .login-button:active {
