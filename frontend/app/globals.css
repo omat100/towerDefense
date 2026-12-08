@@ -140,7 +140,7 @@ body {
     gap: 24px;
     width: min(100%, 440px);
     padding: 40px;
-    border: 1px solid rgba(132, 166, 143, 0.22);
+    border: none;
     border-radius: 20px;
     background: rgba(10, 18, 14, 0.88);
     box-shadow:
@@ -3126,7 +3126,6 @@ html[data-winter-theme="on"] .auth-right.login-background {
 }
 
 html[data-winter-theme="on"] .login-form {
-    border-color: rgba(183, 216, 227, 0.28);
     box-shadow:
         0 24px 64px rgba(0, 0, 0, 0.48),
         inset 0 1px 0 rgba(231, 247, 250, 0.08),
