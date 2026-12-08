@@ -23,7 +23,6 @@ export default function Navbar() {
     return (
         <nav className="navbar" aria-label="Main navigation">
             <Link href="/base" className="navbar-brand">
-                <span className="navbar-brand-mark" aria-hidden="true">TD</span>
                 <span>Tower Defense</span>
             </Link>
             <ul>
