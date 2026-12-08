@@ -161,6 +161,8 @@ body {
 
 /* Login / Register button */
 .login-button {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -190,25 +192,20 @@ body {
     cursor: wait;
 }
 
-.login-spinner {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 16px;
-    border: 2px solid rgba(255, 255, 255, 0.38);
-    border-top-color: #ffffff;
-    border-radius: 50%;
-    animation: loginSpin 0.75s linear infinite;
+.login-button-progress {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: #1c7c4f;
+    transition: width 100ms linear;
 }
 
-@keyframes loginSpin {
-    to {
-        transform: rotate(360deg);
-    }
+.login-button-label {
+    position: relative;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .login-spinner {
-        animation: none;
+    .login-button-progress {
+        transition: none;
     }
 }
 

@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { login, register } from "@/lib/services/auth";
@@ -8,8 +8,26 @@ export default function Auth() {
     const [error, setError] = useState("");
     const [showRegister, setShowRegister] = useState(false);
     const [isLoggingIn, setIsLoggingIn] = useState(false);
+    const [loginProgress, setLoginProgress] = useState(0);
     const loginPendingRef = useRef(false);
     const router = useRouter()
+
+    useEffect(() => {
+        if (!isLoggingIn) return;
+
+        const progressTimer = window.setInterval(() => {
+            setLoginProgress((progress) => {
+                if (progress >= 98) {
+                    window.clearInterval(progressTimer);
+                    return 99;
+                }
+
+                return progress + 1;
+            });
+        }, 100);
+
+        return () => window.clearInterval(progressTimer);
+    }, [isLoggingIn]);
 
     async function handleLogin(e: React.SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
@@ -36,6 +54,7 @@ export default function Auth() {
         } finally {
             loginPendingRef.current = false;
             setIsLoggingIn(false);
+            setLoginProgress(0);
         }
     }
     
@@ -112,13 +131,16 @@ export default function Auth() {
                             >
                                 {isLoggingIn && (
                                     <span
-                                        className="login-spinner"
+                                        className="login-button-progress"
+                                        style={{ width: `${loginProgress}%` }}
                                         aria-hidden="true"
                                     />
                                 )}
-                                {isLoggingIn
-                                    ? "Logging in..."
-                                    : "Enter the Battlefield"}
+                                <span className="login-button-label">
+                                    {isLoggingIn
+                                        ? `Logging in... ${loginProgress}%`
+                                        : "Enter the Battlefield"}
+                                </span>
                             </button>
 
                             <p className="register-link">
