@@ -46,6 +46,10 @@ body {
     .register-form {
         animation: none;
     }
+
+    .auth-background {
+        transition: none;
+    }
 }
 /* Main layout */
 .auth-container {
@@ -65,11 +69,12 @@ body {
 
 .auth-background {
     object-fit: cover;
-    transition: opacity 0.4s ease;
+    opacity: 0;
+    transition: opacity 900ms ease-in-out;
 }
 
-.auth-background.dimmed {
-    opacity: 0;
+.auth-background.is-active {
+    opacity: 1;
 }
 
 /* Form side (right on login, left on register) */

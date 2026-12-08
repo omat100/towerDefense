@@ -4,13 +4,48 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { login, register } from "@/lib/services/auth";
 
+const loginSlides = [
+    "/static/Register.jpg",
+    "/static/battle-cat.jpg",
+    "/static/battlefield-trench.jpg",
+    "/static/battlefield-paratroopers.jpg",
+    "/static/battlefield-soldier.jpg",
+];
+
 export default function Auth() {
     const [error, setError] = useState("");
     const [showRegister, setShowRegister] = useState(false);
     const [isLoggingIn, setIsLoggingIn] = useState(false);
     const [loginProgress, setLoginProgress] = useState(0);
+    const [slideOrder, setSlideOrder] = useState(() =>
+        loginSlides.map((_, index) => index)
+    );
+    const [activeSlide, setActiveSlide] = useState(0);
     const loginPendingRef = useRef(false);
     const router = useRouter()
+
+    useEffect(() => {
+        if (showRegister) return;
+
+        const randomizedOrder = loginSlides.map((_, index) => index);
+        for (let index = randomizedOrder.length - 1; index > 0; index -= 1) {
+            const swapIndex = Math.floor(Math.random() * (index + 1));
+            [randomizedOrder[index], randomizedOrder[swapIndex]] = [
+                randomizedOrder[swapIndex],
+                randomizedOrder[index],
+            ];
+        }
+
+        setSlideOrder(randomizedOrder);
+        setActiveSlide(0);
+        let currentSlide = 0;
+        const slideshowTimer = window.setInterval(() => {
+            currentSlide = (currentSlide + 1) % randomizedOrder.length;
+            setActiveSlide(currentSlide);
+        }, 5000);
+
+        return () => window.clearInterval(slideshowTimer);
+    }, [showRegister]);
 
     useEffect(() => {
         if (!isLoggingIn) return;
@@ -83,15 +118,18 @@ export default function Auth() {
                 <>
                     {/* LEFT: Register image */}
                     <div className="auth-image">
-                        <Image
-                            src="/static/Register.jpg"
-                            alt="Tower Defense battlefield artwork"
-                            fill
-                            sizes="50vw"
-                            quality={100}
-                            priority
-                            className="auth-background"
-                        />
+                        {slideOrder.map((slideIndex, index) => (
+                            <Image
+                                key={loginSlides[slideIndex]}
+                                src={loginSlides[slideIndex]}
+                                alt=""
+                                fill
+                                sizes="50vw"
+                                quality={100}
+                                loading="eager"
+                                className={`auth-background${index === activeSlide ? " is-active" : ""}`}
+                            />
+                        ))}
                     </div>
 
                     {/* RIGHT: Login form */}
